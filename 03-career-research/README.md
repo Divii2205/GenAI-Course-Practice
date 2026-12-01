@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/LangChain-agent-1C3C3C" alt="LangChain agent" />
   <img src="https://img.shields.io/badge/search-Tavily-5B5BD6" alt="Tavily" />
-  <img src="https://img.shields.io/badge/tests-11%20passing-brightgreen" alt="11 tests passing" />
+  <img src="https://img.shields.io/badge/tests-16%20passing-brightgreen" alt="16 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -31,6 +31,7 @@
 
 ## Features
 
+- **Model fallback** — if a Gemini model is busy or its free daily quota is used up, the next model in your list answers. Real errors are never hidden.
 - **Live research** — searches the web for current job requirements for the role and location.
 - **Six-part answer** — market needs, current strengths, skill gaps, a roadmap, project ideas and sources.
 - **Beginner friendly** — an empty skills list is treated as a complete beginner.
@@ -66,6 +67,7 @@ You need **Node.js 20 or newer**, a **Gemini API key** and a **Tavily API key**.
    | --- | --- |
    | `GEMINI_API_KEY` | Your Gemini key |
    | `GEMINI_MODEL` | Model name, for example `gemini-3.8-flash` |
+   | `GEMINI_FALLBACK_MODELS` | Optional. Backup models, separated by commas, used when the main model is busy or out of free quota |
    | `TAVILY_API_KEY` | Your Tavily key |
 
    This project runs on port `3003`. To change it, or to use different keys for this project only,
@@ -179,7 +181,7 @@ How a request flows:
 
 ## Quality and tests
 
-`npm test` runs **11 offline tests**. They drive the real agent loop with a scripted model and a fake search tool, so no keys are needed.
+`npm test` runs **16 offline tests**. They drive the real agent loop with a scripted model and a fake search tool, so no keys are needed.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |

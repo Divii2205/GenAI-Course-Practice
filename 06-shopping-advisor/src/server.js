@@ -16,5 +16,5 @@ const app = createApp({ answerShoppingQuestion: createShoppingService(agent) });
 
 app.listen(config.port, () => {
   console.log(`Shopping advisor API listening on http://localhost:${config.port}`);
-  console.log(`Model: ${config.model} (Gemini key loaded: yes, Tavily key loaded: yes)`);
+  console.log(`Models: ${config.models.join(" → ")} (Gemini key loaded: yes, Tavily key loaded: yes)`);
 });

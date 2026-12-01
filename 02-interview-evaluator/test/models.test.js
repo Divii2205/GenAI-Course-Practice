@@ -1,0 +1,58 @@
+// Checks the model fallback (busy or out-of-quota models) without any network.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createModelPool, isDailyQuotaError, isBusyOrQuotaError } from "../src/models.js";
+
+const busy = () => Object.assign(new Error("This model is currently experiencing high demand"), { status: 503 });
+const dailyQuota = () => new Error("[429] Generate content requests per day limit exceeded on Free Tier");
+
+// A stand-in chat model: replies, or throws the given error.
+const fakeModel = (name, behaviour) => ({
+  calls: 0,
+  async invoke() {
+    this.calls += 1;
+    if (behaviour instanceof Error) throw behaviour;
+    return `reply from ${name}`;
+  },
+});
+
+function poolWith(behaviours) {
+  const fakes = {};
+  const pool = createModelPool({
+    models: Object.keys(behaviours),
+    createModel: (name) => (fakes[name] = fakeModel(name, behaviours[name])),
+  });
+  return { pool, fakes };
+}
+
+test("the first model is used when it works", async () => {
+  const { pool, fakes } = poolWith({ a: "ok", b: "ok" });
+  assert.equal(await pool.invoke([]), "reply from a");
+  assert.equal(fakes.b.calls, 0);
+});
+
+test("a busy model is skipped and the next model answers", async () => {
+  const { pool } = poolWith({ a: busy(), b: "ok" });
+  assert.equal(await pool.invoke([]), "reply from b");
+});
+
+test("a model with no daily quota left is skipped on later calls", async () => {
+  const { pool, fakes } = poolWith({ a: dailyQuota(), b: "ok" });
+  await pool.invoke([]);
+  await pool.invoke([]);
+  assert.equal(fakes.a.calls, 1);
+  assert.equal(fakes.b.calls, 2);
+  assert.deepEqual(pool.exhaustedModels(), ["a"]);
+});
+
+test("other errors are not hidden, and the last error is thrown when all models fail", async () => {
+  const { pool, fakes } = poolWith({ a: new Error("API key not valid"), b: "ok" });
+  await assert.rejects(() => pool.invoke([]), /API key not valid/);
+  assert.equal(fakes.b.calls, 0);
+
+  const allBusy = poolWith({ a: busy(), b: busy() }).pool;
+  await assert.rejects(() => allBusy.invoke([]), /high demand/);
+  assert.equal(isDailyQuotaError(dailyQuota()), true);
+  assert.equal(isBusyOrQuotaError(busy()), true);
+  assert.equal(isBusyOrQuotaError(new Error("Invalid argument")), false);
+});

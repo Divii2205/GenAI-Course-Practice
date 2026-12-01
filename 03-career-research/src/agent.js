@@ -1,6 +1,6 @@
 import { createAgent } from "langchain";
-import { ChatGoogle } from "@langchain/google";
 import { TavilySearch } from "@langchain/tavily";
+import { createModelPool } from "./models.js";
 
 export const SYSTEM_PROMPT = `You are a career research assistant for students preparing for software roles.
 
@@ -48,14 +48,15 @@ Research current requirements for this role in this location, compare them with 
 skills and produce the response in the required structure with a ${weeksAvailable}-week roadmap.`;
 }
 
-/** Creates the chat model, the Tavily tool and the agent ONCE at startup. */
-export function createCareerAgent({ apiKey, model, tavilyApiKey }) {
-  const llm = new ChatGoogle({ model, apiKey, temperature: 0.3 });
+/** Creates the chat model(s), the Tavily tool and the agent ONCE at startup. */
+export function createCareerAgent({ apiKey, models, tavilyApiKey }) {
+  // Backup models are used when one is busy or out of quota (see models.js).
+  const pool = createModelPool({ apiKey, models, temperature: 0.3, tag: "career" });
   const search = new TavilySearch({
     tavilyApiKey,
     maxResults: 5,
     topic: "general",
     searchDepth: "basic",
   });
-  return createAgent({ model: llm, tools: [search], systemPrompt: SYSTEM_PROMPT });
+  return createAgent({ model: pool.primary, tools: [search], systemPrompt: SYSTEM_PROMPT, middleware: [pool.middleware()] });
 }

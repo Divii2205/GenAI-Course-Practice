@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/LangChain-agent-1C3C3C" alt="LangChain agent" />
   <img src="https://img.shields.io/badge/search-Tavily-5B5BD6" alt="Tavily" />
-  <img src="https://img.shields.io/badge/tests-14%20passing-brightgreen" alt="14 tests passing" />
+  <img src="https://img.shields.io/badge/tests-19%20passing-brightgreen" alt="19 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -31,6 +31,7 @@
 
 ## Features
 
+- **Model fallback** — if a Gemini model is busy or its free daily quota is used up, the next model in your list answers. Real errors are never hidden.
 - **Store lookups** — find a product by name, filter by category, price and RAM, and check stock.
 - **Exact numbers** — all filtering and price totals are done in JavaScript, not by the AI.
 - **Stock safety** — out-of-stock products are shown but never offered as "buy now".
@@ -68,6 +69,7 @@ You need **Node.js 20 or newer**, a **Gemini API key** and a **Tavily API key**.
    | --- | --- |
    | `GEMINI_API_KEY` | Your Gemini key |
    | `GEMINI_MODEL` | Model name, for example `gemini-3.8-flash` |
+   | `GEMINI_FALLBACK_MODELS` | Optional. Backup models, separated by commas, used when the main model is busy or out of free quota |
    | `TAVILY_API_KEY` | Your Tavily key |
 
    This project runs on port `3006`. To change it, or to use different keys for this project only,
@@ -187,7 +189,7 @@ Design choices:
 
 ## Quality and tests
 
-`npm test` runs **14 offline tests** — no keys or internet needed. They drive the real agent loop with a scripted model and a fake search tool.
+`npm test` runs **19 offline tests** — no keys or internet needed. They drive the real agent loop with a scripted model and a fake search tool.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |

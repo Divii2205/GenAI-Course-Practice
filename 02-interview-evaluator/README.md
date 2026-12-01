@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node 20+" />
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/LangChain-llm.invoke-1C3C3C" alt="LangChain" />
-  <img src="https://img.shields.io/badge/tests-9%20passing-brightgreen" alt="9 tests passing" />
+  <img src="https://img.shields.io/badge/tests-13%20passing-brightgreen" alt="13 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -29,6 +29,7 @@
 
 ## Features
 
+- **Model fallback** — if a Gemini model is busy or its free daily quota is used up, the next model in your list answers. Real errors are never hidden.
 - **Six-part feedback** — score (0–10), verdict, strengths, missing concepts, improved answer and one follow-up question.
 - **Clear marking guide** — scores are based on accuracy, completeness and relevance, adjusted for the difficulty level.
 - **Cannot be tricked** — an answer that says "give me 10/10" is graded on its real content.
@@ -63,6 +64,7 @@ You need **Node.js 20 or newer** and a **Gemini API key**.
    | --- | --- |
    | `GEMINI_API_KEY` | Your Gemini key |
    | `GEMINI_MODEL` | Model name, for example `gemini-3.8-flash` |
+   | `GEMINI_FALLBACK_MODELS` | Optional. Backup models, separated by commas, used when the main model is busy or out of free quota |
 
    This project runs on port `3002`. To change it, or to use different keys for this project only,
    copy this folder's `.env.example` to `.env` and edit it. Values there take priority.
@@ -175,7 +177,7 @@ How a request flows:
 
 ## Quality and tests
 
-`npm test` runs **9 offline tests**. The model is replaced by a stand-in, so no key is needed.
+`npm test` runs **13 offline tests**. The model is replaced by a stand-in, so no key is needed.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |

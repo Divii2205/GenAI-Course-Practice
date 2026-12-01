@@ -2,6 +2,19 @@
 
 All notable changes to this repository are listed here.
 
+## [1.2.0] — 2026-12-02
+
+### Added
+
+- Backup Gemini models. Set `GEMINI_FALLBACK_MODELS` and, when the main model is busy or its free daily quota is used up, the next model answers. A model with no quota left is skipped until the server restarts. Other errors are never hidden.
+- The server log shows which model gave each reply.
+- Assignment 01 sends the same complaint in all three tones, to show the facts stay the same.
+- Tests for the fallback (99 tests in total).
+
+### Changed
+
+- Default model is now `gemini-3.8-flash`. `gemini-2.5-flash` is no longer available to new accounts.
+
 ## [1.1.0] — 2026-12-01
 
 ### Added

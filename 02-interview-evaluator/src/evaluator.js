@@ -1,5 +1,5 @@
-import { ChatGoogle } from "@langchain/google";
 import { buildEvaluationMessages } from "./prompt.js";
+import { createModelPool } from "./models.js";
 
 const EXPECTED_LABELS = ["Score:", "Verdict:", "Strengths:", "Missing concepts:", "Improved answer:", "Follow-up:"];
 
@@ -34,8 +34,12 @@ export function createEvaluator(llm) {
   };
 }
 
-/** Creates ONE reusable LangChain Gemini chat model. */
-export function createChatModel({ apiKey, model }) {
+/**
+ * Creates the reusable LangChain Gemini chat model(s), once at start-up.
+ * The result has the same invoke() as a chat model, but moves on to a backup model
+ * when one is busy or out of quota (see models.js).
+ */
+export function createChatModel({ apiKey, models }) {
   // Low temperature reduces (but does not remove) variation between gradings.
-  return new ChatGoogle({ model, apiKey, temperature: 0.2 });
+  return createModelPool({ apiKey, models, temperature: 0.2, tag: "interview" });
 }

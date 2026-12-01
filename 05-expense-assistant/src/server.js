@@ -19,5 +19,5 @@ const app = createApp({ answerExpenseQuestion: createExpenseService(agent) });
 
 app.listen(config.port, () => {
   console.log(`Expense assistant API listening on http://localhost:${config.port}`);
-  console.log(`Model: ${config.model} (API key loaded: yes)`);
+  console.log(`Models: ${config.models.join(" → ")} (API key loaded: yes)`);
 });

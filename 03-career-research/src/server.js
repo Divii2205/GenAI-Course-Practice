@@ -17,5 +17,5 @@ const app = createApp({ analyzeCareer: createCareerService(agent) });
 
 app.listen(config.port, () => {
   console.log(`Career research API listening on http://localhost:${config.port}`);
-  console.log(`Model: ${config.model} (Gemini key loaded: yes, Tavily key loaded: yes)`);
+  console.log(`Models: ${config.models.join(" → ")} (Gemini key loaded: yes, Tavily key loaded: yes)`);
 });

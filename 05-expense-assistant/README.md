@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/LangChain-agent-1C3C3C" alt="LangChain agent" />
   <img src="https://img.shields.io/badge/tools-4%20%2B%20bonus-3E67B1" alt="4 tools plus bonus" />
-  <img src="https://img.shields.io/badge/tests-15%20passing-brightgreen" alt="15 tests passing" />
+  <img src="https://img.shields.io/badge/tests-20%20passing-brightgreen" alt="20 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -32,6 +32,7 @@
 
 ## Features
 
+- **Model fallback** — if a Gemini model is busy or its free daily quota is used up, the next model in your list answers. Real errors are never hidden.
 - **Exact numbers** — totals, category sums and the remaining budget are worked out in JavaScript.
 - **Four separate tools** — total, one category, full breakdown and budget status.
 - **Combined questions** — "Where do I spend most and how much is left?" uses two tools.
@@ -68,6 +69,7 @@ You need **Node.js 20 or newer** and a **Gemini API key**.
    | --- | --- |
    | `GEMINI_API_KEY` | Your Gemini key |
    | `GEMINI_MODEL` | Model name, for example `gemini-3.8-flash` |
+   | `GEMINI_FALLBACK_MODELS` | Optional. Backup models, separated by commas, used when the main model is busy or out of free quota |
 
    This project runs on port `3005`. To change it, or to use different keys for this project only,
    copy this folder's `.env.example` to `.env` and edit it. Values there take priority.
@@ -204,7 +206,7 @@ Monthly budget: **INR 20,000**. All amounts are INR and belong to one month.
 
 ## Quality and tests
 
-`npm test` runs **15 offline tests**. They check every reference value, the over-budget case, unknown categories, that the starting data never changes, the permission check, and the HTTP responses.
+`npm test` runs **20 offline tests**. They check every reference value, the over-budget case, unknown categories, that the starting data never changes, the permission check, and the HTTP responses.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |

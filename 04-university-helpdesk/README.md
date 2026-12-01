@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/LangChain-agent-1C3C3C" alt="LangChain agent" />
   <img src="https://img.shields.io/badge/tool-Zod%20validated-3E67B1" alt="Zod" />
-  <img src="https://img.shields.io/badge/tests-13%20passing-brightgreen" alt="13 tests passing" />
+  <img src="https://img.shields.io/badge/tests-18%20passing-brightgreen" alt="18 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -32,6 +32,7 @@
 
 ## Features
 
+- **Model fallback** — if a Gemini model is busy or its free daily quota is used up, the next model in your list answers. Real errors are never hidden.
 - **One custom tool** — `get_university_information` looks up a topic in the university data.
 - **Understands rewording** — "Can I enter the library at 9 PM?" and "When does the library close?" both find `library`.
 - **Several topics at once** — "When are exams and fees due?" makes one tool call per topic.
@@ -67,6 +68,7 @@ You need **Node.js 20 or newer** and a **Gemini API key**. No Tavily key is need
    | --- | --- |
    | `GEMINI_API_KEY` | Your Gemini key |
    | `GEMINI_MODEL` | Model name, for example `gemini-3.8-flash` |
+   | `GEMINI_FALLBACK_MODELS` | Optional. Backup models, separated by commas, used when the main model is busy or out of free quota |
 
    This project runs on port `3004`. To change it, or to use different keys for this project only,
    copy this folder's `.env.example` to `.env` and edit it. Values there take priority.
@@ -178,7 +180,7 @@ Note: the JavaScript name is `universityInformationTool`. The AI only sees the t
 
 ## Quality and tests
 
-`npm test` runs **13 offline tests**. They cover the lookup, Zod checks, the real agent loop (driven by a scripted model) and the HTTP responses.
+`npm test` runs **18 offline tests**. They cover the lookup, Zod checks, the real agent loop (driven by a scripted model) and the HTTP responses.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |

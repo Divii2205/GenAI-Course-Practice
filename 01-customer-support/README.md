@@ -29,6 +29,7 @@
 
 ## Features
 
+- **Model fallback** — if a Gemini model is busy or its free daily quota is used up, the next model in your list answers. Real errors are never hidden.
 - **Policy-based replies** — the four company policies are sent with every request, so replies follow them.
 - **Three tones** — `professional`, `friendly` or `apologetic`. The tone changes the wording, never the facts.
 - **No false promises** — the AI never approves refunds, offers money or invents new rules.
@@ -71,6 +72,7 @@ You need **Node.js 20 or newer** and a **Gemini API key**.
    | --- | --- |
    | `GEMINI_API_KEY` | Your Gemini key |
    | `GEMINI_MODEL` | Model name, for example `gemini-3.8-flash` |
+   | `GEMINI_FALLBACK_MODELS` | Optional. Backup models, separated by commas, used when the main model is busy or out of free quota |
 
    This project runs on port `3001`. To change it, or to use different keys for this project only,
    copy this folder's `.env.example` to `.env` and edit it. Values there take priority.

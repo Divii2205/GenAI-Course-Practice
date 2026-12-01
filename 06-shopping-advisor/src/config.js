@@ -37,6 +37,13 @@ export function loadConfig(env = process.env) {
     );
   }
 
+  // Optional backup models, tried in order when a model is busy or out of quota.
+  const fallbacks = (readValue(env.GEMINI_FALLBACK_MODELS) ?? "")
+    .split(",")
+    .map((name) => name.trim())
+    .filter(Boolean);
+  const models = [...new Set([model, ...fallbacks])];
+
   // Each project has its own default port. Do not put PORT in the shared .env.
-  return { apiKey, model, tavilyApiKey, port: Number(env.PORT) || 3006 };
+  return { apiKey, model, models, tavilyApiKey, port: Number(env.PORT) || 3006 };
 }

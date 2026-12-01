@@ -1,54 +1,73 @@
 import { GoogleGenAI } from "@google/genai";
 import { SYSTEM_INSTRUCTION, buildUserPrompt } from "./prompt.js";
 
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
 /**
- * True for short-lived Gemini errors that are worth trying again:
- * per-minute rate limits (429), server errors (500) and "model is busy" (503).
- * A daily quota that has run out is NOT temporary, so it is not retried.
+ * Model fallback.
+ *
+ * The free Gemini tier gives each model its own small daily quota and models are
+ * sometimes busy. We keep an ordered list of models (GEMINI_MODEL first, then
+ * GEMINI_FALLBACK_MODELS). When a model is busy or out of quota, the next one is used.
+ * Any other error (bad key, bad request) is NOT hidden: it is thrown at once.
  */
+
+const errorText = (error) => `${error?.message ?? ""} ${error?.status ?? ""} ${error?.code ?? ""}`;
+
+/** The model ran out of its daily quota: skip it until the server restarts. */
+export function isDailyQuotaError(error) {
+  return /per ?day|PerDay/i.test(errorText(error));
+}
+
+/** The model is busy or rate-limited right now (429, 500, 503): try the next model. */
 export function isTemporaryError(error) {
-  const message = String(error?.message ?? "");
-  if (/per ?day|PerDay/i.test(message)) return false;
   const status = Number(error?.status ?? error?.code);
   if ([429, 500, 503].includes(status)) return true;
-  return /UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|overloaded/i.test(message);
+  return /UNAVAILABLE|RESOURCE_EXHAUSTED|quota|high demand|overloaded/i.test(errorText(error));
 }
 
 /**
- * Runs a Gemini call and retries it a few times on temporary errors,
- * waiting a little longer each time. Other errors are thrown straight away.
+ * Tries `call(modelName)` with each model in order and returns the first answer.
+ * Models whose daily quota is used up are remembered in `exhausted` and skipped.
  */
-export async function withRetry(call, { delaysMs = [1000, 3000, 6000], sleep = wait } = {}) {
-  for (let attempt = 0; ; attempt += 1) {
+export async function withModelFallback(models, call, exhausted = new Set()) {
+  let lastError;
+  for (const model of models) {
+    if (exhausted.has(model)) continue;
     try {
-      return await call();
+      const result = await call(model);
+      console.log(`[support] reply from ${model}`);
+      return result;
     } catch (error) {
-      if (attempt >= delaysMs.length || !isTemporaryError(error)) throw error;
-      console.warn(`[support] Gemini is busy (attempt ${attempt + 1}); retrying in ${delaysMs[attempt] / 1000}s...`);
-      await sleep(delaysMs[attempt]);
+      if (!isTemporaryError(error)) throw error;
+      if (isDailyQuotaError(error)) exhausted.add(model);
+      const reason = isDailyQuotaError(error) ? "daily quota used up" : "busy";
+      console.warn(`[support] ${model} unavailable (${reason}), trying the next model`);
+      lastError = error;
     }
   }
+  throw lastError ?? new Error("All configured Gemini models are out of quota for today.");
 }
 
 /**
  * Creates ONE reusable Gemini client and returns a function that drafts a reply.
  * The client is created once at startup, not per request.
  */
-export function createReplyGenerator({ apiKey, model }) {
+export function createReplyGenerator({ apiKey, models }) {
   const ai = new GoogleGenAI({ apiKey });
+  const exhausted = new Set();
 
   return async function generateReply({ customerName, complaint, tone }) {
-    const response = await withRetry(() =>
-      ai.models.generateContent({
-        model,
-        contents: buildUserPrompt({ customerName, complaint, tone }),
-        config: {
-          systemInstruction: SYSTEM_INSTRUCTION,
-          temperature: 0.4,
-        },
-      })
+    const response = await withModelFallback(
+      models,
+      (model) =>
+        ai.models.generateContent({
+          model,
+          contents: buildUserPrompt({ customerName, complaint, tone }),
+          config: {
+            systemInstruction: SYSTEM_INSTRUCTION,
+            temperature: 0.4,
+          },
+        }),
+      exhausted
     );
 
     // Only the generated text is used — never the whole SDK response object.
