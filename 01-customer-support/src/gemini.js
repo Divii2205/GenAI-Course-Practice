@@ -5,12 +5,15 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * True for short-lived Gemini errors that are worth trying again:
- * rate limits (429), server errors (500) and "model is busy" (503).
+ * per-minute rate limits (429), server errors (500) and "model is busy" (503).
+ * A daily quota that has run out is NOT temporary, so it is not retried.
  */
 export function isTemporaryError(error) {
+  const message = String(error?.message ?? "");
+  if (/per ?day|PerDay/i.test(message)) return false;
   const status = Number(error?.status ?? error?.code);
   if ([429, 500, 503].includes(status)) return true;
-  return /UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|overloaded/i.test(String(error?.message ?? ""));
+  return /UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|overloaded/i.test(message);
 }
 
 /**

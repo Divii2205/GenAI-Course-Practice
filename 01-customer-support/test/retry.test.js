@@ -27,6 +27,17 @@ test("other errors (like a bad key) are not retried", async () => {
   assert.equal(calls, 1);
 });
 
+test("a used-up daily quota is not retried", async () => {
+  let calls = 0;
+  await assert.rejects(() =>
+    withRetry(async () => {
+      calls += 1;
+      throw Object.assign(new Error("Generate content requests per day limit exceeded on Free Tier"), { status: 429 });
+    }, noWait)
+  );
+  assert.equal(calls, 1);
+});
+
 test("gives up after the last retry", async () => {
   let calls = 0;
   await assert.rejects(() =>

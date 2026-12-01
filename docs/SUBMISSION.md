@@ -35,7 +35,7 @@ This maps every item from the course rules ([ASSIGNMENTS-OVERVIEW.md](../ASSIGNM
 | LLM or agent implementation | 25 | Uses the right tool for each step: SDK → `invoke` → agent + search → custom tools → several tools + search |
 | Response accuracy and relevance | 20 | Facts come from policy, tools or search. Numbers come from JavaScript, not the AI |
 | Validation and error handling | 15 | Field checks, Zod tool checks, 400/413/502 handling, broken-JSON handling |
-| Code quality and documentation | 10 | Small single-purpose files, 74 offline tests, full READMEs and docs |
+| Code quality and documentation | 10 | Small single-purpose files, 75 offline tests, full READMEs and docs |
 
 ## Bonus tasks
 

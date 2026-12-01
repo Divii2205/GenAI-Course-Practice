@@ -26,13 +26,13 @@ Current results:
 
 | Project | Tests |
 | --- | ---: |
-| 01 Customer Support | 12 passing |
+| 01 Customer Support | 13 passing |
 | 02 Interview Feedback | 9 passing |
 | 03 Career Research | 11 passing |
 | 04 University Helpdesk | 13 passing |
 | 05 Expense Assistant | 15 passing |
 | 06 Shopping Advisor | 14 passing |
-| **Total** | **74 passing** |
+| **Total** | **75 passing** |
 
 Projects 04, 05 and 06 also have a demo that shows the tools working without AI:
 

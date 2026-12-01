@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node 20+" />
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/Gemini-%40google%2Fgenai-4285F4?logo=google&logoColor=white" alt="Gemini SDK" />
-  <img src="https://img.shields.io/badge/tests-12%20passing-brightgreen" alt="12 tests passing" />
+  <img src="https://img.shields.io/badge/tests-13%20passing-brightgreen" alt="13 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -171,7 +171,7 @@ How a request flows:
 
 ## Quality and tests
 
-`npm test` runs **12 offline tests**. Gemini is replaced by a stand-in, so no key or internet is needed. They check input rules, prompt layout, the `200` / `400` / `502` responses, and that bad requests never reach the AI.
+`npm test` runs **13 offline tests**. Gemini is replaced by a stand-in, so no key or internet is needed. They check input rules, prompt layout, the `200` / `400` / `502` responses, and that bad requests never reach the AI.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |
