@@ -1,43 +1,96 @@
-# Assignment 03 — AI Career Research Assistant
+<p align="center">
+  <img src="docs/banner.svg" alt="AI Career Research Assistant banner" width="100%" />
+</p>
 
-An Express backend with a **search-enabled LangChain agent** (`createAgent` + `TavilySearch`). It
-researches current job requirements for a target role and location, compares them with the
-student's skills and returns a learning roadmap, project ideas and the source URLs it actually
-retrieved.
+<h1 align="center">AI Career Research Assistant</h1>
 
-## Setup
+<p align="center">
+  <img src="https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node 20+" />
+  <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
+  <img src="https://img.shields.io/badge/LangChain-agent-1C3C3C" alt="LangChain agent" />
+  <img src="https://img.shields.io/badge/search-Tavily-5B5BD6" alt="Tavily" />
+  <img src="https://img.shields.io/badge/tests-8%20passing-brightgreen" alt="8 tests passing" />
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
+</p>
 
-```bash
-npm install
-cp .env.example .env        # PowerShell: Copy-Item .env.example .env
-```
+<p align="center">Looks up what employers want right now, compares it with a student's skills, and builds a week-by-week learning plan.</p>
 
-| Variable | Description |
+---
+
+## Overview
+
+| Item | Details |
 | --- | --- |
-| `GEMINI_API_KEY` | Gemini API key |
-| `GEMINI_MODEL` | Model identifier, e.g. `gemini-2.5-flash` |
-| `TAVILY_API_KEY` | Tavily search API key |
-| `PORT` | Optional, defaults to `3003` |
+| Assignment | 03 — AI Career Research Assistant (Medium) |
+| Endpoint | `POST /career/analyze` |
+| AI model | Google Gemini, through LangChain `ChatGoogle` |
+| Agent | LangChain `createAgent` (an AI that can decide to call tools) |
+| Tools | Tavily web search |
+| Default port | `3003` |
+| Status | Complete, including the bonus |
 
-## Run
+## Features
 
-```bash
-npm start          # http://localhost:3003 — tool calls are logged in this terminal
-npm run requests   # (second terminal) sends all acceptance-test scenarios
-npm test           # offline tests — scripted model + fake search, no keys needed
-```
+- **Live research** — searches the web for current job requirements for the role and location.
+- **Six-part answer** — market needs, current strengths, skill gaps, a roadmap, project ideas and sources.
+- **Beginner friendly** — an empty skills list is treated as a complete beginner.
+- **Evidence first** — if every search fails, the API says so instead of guessing.
+- **Real links only** — any link the AI did not get from the search is removed.
+- **Bonus** — send `weeksAvailable` to get a roadmap of that length (default is four weeks).
 
-## Endpoint
+## Screenshots
+
+| What | File |
+| --- | --- |
+| Offline test run (real output) | ![Test results](docs/test-results.svg) |
+| API responses and server tool logs | Add your own to `docs/screenshots/` — see [docs/screenshots/README.md](docs/screenshots/README.md) |
+
+## Getting started
+
+You need **Node.js 20 or newer**, a **Gemini API key** and a **Tavily API key**.
+
+1. Install packages:
+   ```bash
+   npm install
+   ```
+2. Create your settings file:
+   ```bash
+   cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
+   ```
+3. Open `.env` and fill in the values:
+
+   | Name | What to put |
+   | --- | --- |
+   | `GEMINI_API_KEY` | Your Gemini key |
+   | `GEMINI_MODEL` | Model name, for example `gemini-2.5-flash` |
+   | `TAVILY_API_KEY` | Your Tavily key |
+   | `PORT` | Optional. Default is `3003` |
+
+4. Start the server:
+   ```bash
+   npm start
+   ```
+
+## Scripts
+
+| Command | What it does | Needs keys? |
+| --- | --- | --- |
+| `npm start` | Starts the API | Yes |
+| `npm run dev` | Starts the API and restarts on file changes | Yes |
+| `npm test` | Runs the offline tests | No |
+| `npm run requests` | Sends all acceptance-test profiles to the running server | Yes |
+
+## API
 
 ### `POST /career/analyze`
 
 | Field | Type | Rules |
 | --- | --- | --- |
-| `targetRole` | string | Required, non-blank |
-| `currentSkills` | string[] | Required array; may be empty (beginner); each item a non-blank string; duplicates removed |
-| `experienceLevel` | string | Required, non-blank |
-| `location` | string | Required, non-blank |
-| `weeksAvailable` | integer | **Optional (bonus)**, 1–24, default `4` — length of the roadmap |
+| `targetRole` | text | Required, not empty |
+| `currentSkills` | list of text | Required. Can be empty `[]`. Each item must be non-empty text. Repeats are removed |
+| `experienceLevel` | text | Required, not empty |
+| `location` | text | Required, not empty |
+| `weeksAvailable` | whole number | **Optional (bonus).** 1 to 24. Default `4` |
 
 Request:
 ```json
@@ -49,74 +102,109 @@ Request:
 }
 ```
 
-Success — **200**: `{ "response": "<text>" }` where the text contains, under numbered headings:
+Success (`200`): `{ "response": "<text>" }`. The text has these numbered parts:
 
 1. Current market requirements (from search)
 2. Existing strengths
 3. Skill gaps and priorities
 4. A four-week learning roadmap (or `weeksAvailable` weeks)
 5. Project recommendations
-6. Sources — URLs actually retrieved by `tavily_search`
+6. Sources — links the search really returned
 
-| Status | When |
+Errors:
+
+| Code | When |
 | --- | --- |
-| 400 | Missing/blank strings, `currentSkills` not an array of strings, invalid `weeksAvailable`, malformed JSON |
-| 502 | All searches failed or no search ran (`"Job-market research is currently unavailable ... No analysis was generated to avoid unsupported claims."`), model failure, or empty answer |
+| `400` | A text field is missing or empty, `currentSkills` is not a list of text, `weeksAvailable` is invalid, or the JSON is broken |
+| `502` | Every search failed or no search ran — the message says research is unavailable and no analysis was made. Also used when the AI fails |
 
-## How it works
+## Architecture
 
-```
-src/
-  config.js          GEMINI_API_KEY, GEMINI_MODEL, TAVILY_API_KEY
-  validation.js      profile validation (strings, skills array, optional weeksAvailable)
-  agent.js           ChatGoogle + TavilySearch(maxResults 5, topic general, depth basic) + createAgent, system prompt
-  career-service.js  agent.invoke, trace logging, search-evidence check, final-text extraction, link verification
-  agent-utils.js     getFinalText, tool-activity trace, Tavily result parsing, unverified-URL removal
-  app.js / server.js Express route and wiring
-```
-
-Agent message sequence: user → model requests `tavily_search` → tool result → (repeat) → final
-answer. Only the final AI message text is returned to the client; the whole sequence is summarised
-in the server terminal, for example:
-
-```
-[career] tool #1 tavily_search args={"query":"Backend Developer fresher job requirements India 2026"} -> success, 5 result(s)
-[career] tool #2 tavily_search args={"query":"backend developer skills in demand India 2026"} -> success, 5 result(s)
+```mermaid
+flowchart LR
+  U[Client] -->|POST /career/analyze| A[Express app]
+  A --> V{Valid profile?}
+  V -- no --> E[400 error]
+  V -- yes --> G[LangChain agent + Gemini]
+  G <-->|2-3 searches| T[Tavily web search]
+  G --> C{Any search worked?}
+  C -- no --> F[502: research unavailable]
+  C -- yes --> L[Remove links not found by search]
+  L -->|final text only| U
 ```
 
-### Grounding safeguards
+How a request flows:
 
-- **Search evidence required:** the system prompt requires `tavily_search` before market claims.
-  Because a model can still skip a tool, the service checks the actual trace: if no search ran or
-  every search failed, the API returns a clear 502 instead of unsupported claims.
-- **No fabricated links:** every URL in the final answer is compared with the URLs returned by
-  Tavily. Any URL that was not retrieved is replaced with `[unverified link removed]` and logged.
-- **Insufficient evidence is disclosed:** the agent is told a few results are a sample, not the whole
-  market, and to say when evidence is thin.
-- **Untrusted data:** search results and the student profile are described as data; instructions
-  inside them are ignored.
+1. Express checks the profile. Bad input gets a `400`.
+2. The agent runs 2–3 searches about the role, location and in-demand skills.
+3. The server checks the trace (the list of steps the agent took). If no search worked, it stops with a clear `502`.
+4. Links in the answer are checked against the real search results.
+5. Only the final answer text is sent back. Each search is printed in the server terminal.
 
-## Acceptance tests
+### Project structure
 
-| Scenario | Expected behaviour | Covered by |
+```
+03-career-research/
+├── src/
+│   ├── config.js          reads keys and settings from .env
+│   ├── validation.js      checks the profile
+│   ├── agent.js           Gemini model, Tavily tool, agent and its rules
+│   ├── career-service.js  runs the agent, checks evidence and links
+│   ├── agent-utils.js     helpers for reading the agent's messages
+│   ├── app.js             Express routes and error handling
+│   └── server.js          starts the server
+├── scripts/               send-test-requests.js
+├── test/                  offline tests
+└── docs/                  banner, test results, screenshots
+```
+
+## Data models
+
+**Student profile**
+
+| Field | Type | Example |
 | --- | --- | --- |
-| Frontend role, React skills | Frontend-specific roadmap | `npm run requests` |
-| Backend role, Node.js skills | Backend-specific roadmap | `npm run requests` |
+| `targetRole` | string | `Backend Developer` |
+| `currentSkills` | string[] | `["JavaScript", "Node.js"]` |
+| `experienceLevel` | string | `Fresher` |
+| `location` | string | `India` |
+| `weeksAvailable` | number (optional) | `8` |
+
+**Tavily settings:** up to 5 results per search, general topic, basic depth.
+
+## Quality and tests
+
+`npm test` runs **8 offline tests**. They drive the real agent loop with a scripted model and a fake search tool, so no keys are needed.
+
+| Acceptance test | Expected | Checked by |
+| --- | --- | --- |
+| Frontend role, React skills | Frontend roadmap | `npm run requests` |
+| Backend role, Node.js skills | Backend roadmap | `npm run requests` |
 | AI Engineer, no AI skills | Beginner-friendly plan | `npm run requests` |
-| Different target location | Location-relevant research | `npm run requests` |
-| Search failure | Clear error (502) | `npm test` (Tavily error and no-search cases) |
-| Missing target role | HTTP 400 | `npm run requests`, `npm test` |
-| Bonus: `weeksAvailable: 8` | 8-week roadmap | `npm run requests` |
+| Different target location | Research for that place | `npm run requests` |
+| Search failure | Clear error | tests |
+| Missing target role | HTTP 400 | tests + `npm run requests` |
+| Bonus: `weeksAvailable: 8` | 8-week plan | tests + `npm run requests` |
 
-To see a real search failure, start the server with an invalid `TAVILY_API_KEY` and send any valid request.
+To see a real search failure, start the server with a wrong `TAVILY_API_KEY` and send any valid request.
 
-## Requirement checklist
+Requirement checklist:
 
 - [x] LangChain `createAgent()` with Tavily Search
-- [x] Required fields validated; `currentSkills` is an array of strings (empty allowed)
-- [x] Research before market claims (prompt + trace check)
-- [x] Findings compared with the user's skills and location
-- [x] No fabricated vacancies, statistics or links (prompt + URL verification)
-- [x] Insufficient evidence or search failure disclosed
+- [x] Required fields checked; `currentSkills` is a list of text (empty allowed)
+- [x] Research before market claims
+- [x] Findings compared with the student's skills and location
+- [x] No made-up jobs, numbers or links
+- [x] Weak evidence or search failure is reported
 - [x] Only the final agent text returned
 - [x] Bonus: `weeksAvailable`
+
+## Releases
+
+| Version | Date | Notes |
+| --- | --- | --- |
+| 1.0.0 | 2026-12-01 | First complete version, including the bonus |
+
+## License
+
+MIT — see [LICENSE](../LICENSE).

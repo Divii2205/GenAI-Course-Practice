@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="Test results: 10 passing">
+  <rect width="1000" height="460" rx="16" fill="#111827"/>
+  <circle cx="32" cy="28" r="7" fill="#f87171"/><circle cx="56" cy="28" r="7" fill="#fbbf24"/><circle cx="80" cy="28" r="7" fill="#4ade80"/>
+  <text x="110" y="34" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">04-university-helpdesk — npm test (offline, no API keys)</text>
+  <text x="40" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#4ade80">10 passing · 0 failing</text>
+  <text x="960" y="84" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">5045 ms · Node 22.13.0</text>
+  <text x="40" y="130" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="130" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">lookup normalises case/spaces, maps aliases and returns not-found for unknown topics</text>
+  <text x="40" y="160" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="160" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">lookup reads the data, so changing the data changes the answer</text>
+  <text x="40" y="190" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="190" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">tool.invoke validates input with Zod</text>
+  <text x="40" y="220" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="220" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">system prompt lists topic names but does not paste the policies</text>
+  <text x="40" y="250" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="250" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">agent: multi-topic question triggers two tool calls and returns only the final text</text>
+  <text x="40" y="280" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="280" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">agent: unknown topic reaches the model as a not-found result</text>
+  <text x="40" y="310" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="310" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">agent: a run that never finishes with text is reported as an error</text>
+  <text x="40" y="340" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="340" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">prompt validation</text>
+  <text x="40" y="370" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="370" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">HTTP: 200, 400 and 502 behaviour</text>
+  <text x="40" y="400" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="400" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">test\\helpers\\scripted-model.js</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" role="img" aria-label="Test results: 8 passing">
+  <rect width="1000" height="400" rx="16" fill="#111827"/>
+  <circle cx="32" cy="28" r="7" fill="#f87171"/><circle cx="56" cy="28" r="7" fill="#fbbf24"/><circle cx="80" cy="28" r="7" fill="#4ade80"/>
+  <text x="110" y="34" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">03-career-research — npm test (offline, no API keys)</text>
+  <text x="40" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#4ade80">8 passing · 0 failing</text>
+  <text x="960" y="84" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">5216 ms · Node 22.13.0</text>
+  <text x="40" y="130" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="130" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">validation: required strings, skills array (empty allowed), optional weeksAvailable</text>
+  <text x="40" y="160" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="160" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">user message carries the profile; beginners are labelled</text>
+  <text x="40" y="190" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="190" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">agent searches, then returns only the final text with retrieved sources kept</text>
+  <text x="40" y="220" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="220" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">fabricated URLs that were not in the search results are removed</text>
+  <text x="40" y="250" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="250" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">search failure is reported instead of returning unsupported claims</text>
+  <text x="40" y="280" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="280" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">helpers: search-result parsing and URL normalisation</text>
+  <text x="40" y="310" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="310" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">HTTP: 200 with final text, 400 on invalid input, 502 on search failure or agent error</text>
+  <text x="40" y="340" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="340" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">test\\helpers\\scripted-model.js</text>
+</svg>

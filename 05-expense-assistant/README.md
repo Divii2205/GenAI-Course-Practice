@@ -1,81 +1,184 @@
-# Assignment 05 — AI Smart Expense Assistant
+<p align="center">
+  <img src="docs/banner.svg" alt="AI Smart Expense Assistant banner" width="100%" />
+</p>
 
-An Express backend with a **multi-tool LangChain agent** that answers natural-language questions
-about spending, calculates the remaining budget and gives budgeting suggestions grounded in the
-actual data. All numbers come from deterministic JavaScript functions — the LLM never does the
-arithmetic.
+<h1 align="center">AI Smart Expense Assistant</h1>
 
-## Setup
+<p align="center">
+  <img src="https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node 20+" />
+  <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
+  <img src="https://img.shields.io/badge/LangChain-agent-1C3C3C" alt="LangChain agent" />
+  <img src="https://img.shields.io/badge/tools-4%20%2B%20bonus-3E67B1" alt="4 tools plus bonus" />
+  <img src="https://img.shields.io/badge/tests-12%20passing-brightgreen" alt="12 tests passing" />
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
+</p>
 
-```bash
-npm install
-cp .env.example .env        # PowerShell: Copy-Item .env.example .env
-```
+<p align="center">Answers questions about your spending in plain English. Every number is calculated by code, not guessed by the AI.</p>
 
-| Variable | Description |
+---
+
+## Overview
+
+| Item | Details |
 | --- | --- |
-| `GEMINI_API_KEY` | Gemini API key |
-| `GEMINI_MODEL` | Model identifier, e.g. `gemini-2.5-flash` |
-| `PORT` | Optional, defaults to `3005` |
+| Assignment | 05 — AI Smart Expense Assistant (Medium–Hard) |
+| Endpoint | `POST /expenses/chat` |
+| AI model | Google Gemini, through LangChain `ChatGoogle` |
+| Agent | LangChain `createAgent` (an AI that can decide to call tools) |
+| Tools | 4 calculation tools + 1 bonus tool |
+| Web search | None |
+| Default port | `3005` |
+| Status | Complete, including the bonus |
 
-## Run
+## Features
 
-```bash
-npm run demo:tools # calculations vs the reference table + tool.invoke(), no LLM or key needed
-npm start          # http://localhost:3005 — tool names and inputs are logged here
-npm run requests   # (second terminal) sends all acceptance-test prompts
-npm test           # offline tests
-```
+- **Exact numbers** — totals, category sums and the remaining budget are worked out in JavaScript.
+- **Four separate tools** — total, one category, full breakdown and budget status.
+- **Combined questions** — "Where do I spend most and how much is left?" uses two tools.
+- **"Can I afford it?"** — the budget tool accepts an extra amount and says if it fits, and by how much it doesn't.
+- **Unknown categories** — "rent" gets a clear "nothing recorded" answer, not a made-up zero.
+- **Grounded tips** — saving tips are based on the real breakdown and labelled as suggestions.
+- **Bonus** — `add_expense` adds a new expense, but only if the request says the user allowed it.
 
-## Endpoint
+## Screenshots
+
+| What | File |
+| --- | --- |
+| Offline test run (real output) | ![Test results](docs/test-results.svg) |
+| API responses and server tool logs | Add your own to `docs/screenshots/` — see [docs/screenshots/README.md](docs/screenshots/README.md) |
+
+## Getting started
+
+You need **Node.js 20 or newer** and a **Gemini API key**.
+
+1. Install packages:
+   ```bash
+   npm install
+   ```
+2. Create your settings file:
+   ```bash
+   cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
+   ```
+3. Open `.env` and fill in the values:
+
+   | Name | What to put |
+   | --- | --- |
+   | `GEMINI_API_KEY` | Your Gemini key |
+   | `GEMINI_MODEL` | Model name, for example `gemini-2.5-flash` |
+   | `PORT` | Optional. Default is `3005` |
+
+4. Start the server:
+   ```bash
+   npm start
+   ```
+
+## Scripts
+
+| Command | What it does | Needs a key? |
+| --- | --- | --- |
+| `npm start` | Starts the API | Yes |
+| `npm run dev` | Starts the API and restarts on file changes | Yes |
+| `npm test` | Runs the offline tests | No |
+| `npm run demo:tools` | Shows every calculation next to the reference values, without AI | No |
+| `npm run requests` | Sends all acceptance-test questions to the running server | Yes |
+
+## API
 
 ### `POST /expenses/chat`
 
 | Field | Type | Rules |
 | --- | --- | --- |
-| `prompt` | string | Required, non-blank, max 1000 chars |
-| `authorizeExpenseChanges` | boolean | **Optional (bonus)** — explicit user authorization for `add_expense`; default `false` |
+| `prompt` | text | Required, not empty, up to 1000 characters |
+| `authorizeExpenseChanges` | true / false | **Optional (bonus).** Must be `true` before `add_expense` may change data. Default `false` |
 
+Request:
 ```json
 { "prompt": "Where am I spending the most money and how much budget is left?" }
 ```
 
-**200:**
+Success (`200`):
 ```json
 { "response": "Shopping is your highest spending category at INR 5,500. You have spent INR 13,500 of your INR 20,000 budget, leaving INR 6,500. Consider reducing discretionary shopping." }
 ```
 
-| Status | When |
+Errors:
+
+| Code | When |
 | --- | --- |
-| 400 | Missing / blank / non-string `prompt`, non-boolean `authorizeExpenseChanges`, malformed JSON |
-| 502 | Model failure, agent did not finish, or empty answer |
+| `400` | `prompt` is missing, empty or not text; `authorizeExpenseChanges` is not true/false; or the JSON is broken |
+| `502` | The AI failed, did not finish, or gave an empty answer |
 
-## Tools
+## Architecture
 
-| Tool | Input (Zod) | Output |
+```mermaid
+flowchart LR
+  U[Client] -->|POST /expenses/chat| A[Express app]
+  A --> V{Valid input?}
+  V -- no --> E[400 error]
+  V -- yes --> G[LangChain agent + Gemini]
+  G <--> T1[get_total_expenses]
+  G <--> T2[get_category_expenses]
+  G <--> T3[get_expense_breakdown]
+  G <--> T4[get_budget_status]
+  G <-->|only if allowed| T5[add_expense]
+  T1 & T2 & T3 & T4 & T5 --> S[(In-memory expenses)]
+  G -->|final text only| U
+```
+
+How a request flows:
+
+1. Express checks the request. Bad input gets a `400`.
+2. The agent picks the tools it needs. It may call several.
+3. Each tool runs plain JavaScript on the expense list and returns exact numbers.
+4. The agent writes the answer from those numbers. Only the final text is sent back.
+5. Each tool name and input is printed in the server terminal.
+
+### Project structure
+
+```
+05-expense-assistant/
+├── src/
+│   ├── config.js           reads the key and model name from .env
+│   ├── data.js             starting expenses and the monthly budget
+│   ├── expenses.js         all calculations (filter and reduce)
+│   ├── store.js            in-memory list; resets when the server restarts
+│   ├── tools.js            the five tools with Zod input checks
+│   ├── agent.js            Gemini model, agent and its rules
+│   ├── expense-service.js  runs the agent and passes the permission flag
+│   ├── agent-utils.js      helpers for reading the agent's messages
+│   ├── validation.js       checks the request body
+│   ├── app.js              Express routes and error handling
+│   └── server.js           starts the server
+├── scripts/                demo-tools.js, send-test-requests.js
+├── test/                   offline tests
+└── docs/                   banner, test results, screenshots
+```
+
+## Data models
+
+**Expense**
+
+| Field | Type | Example |
 | --- | --- | --- |
-| `get_total_expenses` | `{}` | `totalSpent`, formatted total, record count |
-| `get_category_expenses` | `{ category: string }` | Category total, or `found: false` with the recorded categories |
-| `get_expense_breakdown` | `{}` | Per-category totals (sorted), share %, `highestCategories` |
-| `get_budget_status` | `{ proposedAmount?: positive finite number }` | Budget, total, remaining; with `proposedAmount`: `withinBudget`, `remainingAfter`, `exceedsBy` |
-| `add_expense` *(bonus)* | `{ category: string, amount: positive finite number }` | Adds to in-memory data **only if the request authorized it** |
+| `id` | number | `1` |
+| `category` | string | `food` |
+| `amount` | number | `450` (INR) |
 
-`get_budget_status` extends the contract with an **optional** `proposedAmount` (allowed by the brief)
-so that "Can I spend another INR 8,000?" is answered with deterministic arithmetic: it exceeds the
-budget by INR 1,500.
+Monthly budget: **INR 20,000**. All amounts are INR and belong to one month.
 
-```
-src/
-  data.js             starter expenses (frozen) and monthly budget
-  expenses.js         pure calculation functions (filter/reduce, integer-paise sums, INR formatting)
-  store.js            in-memory store; starter array never mutated; resets on restart
-  tools.js            the five tool() wrappers with Zod schemas and execution logging
-  agent.js            ChatGoogle (temperature 0) + createAgent with all tools + system prompt
-  expense-service.js  agent.invoke (authorization passed via run config), trace logging, final text
-  agent-utils.js / validation.js / app.js / server.js
-```
+**Tools**
 
-## Reference values (verified by `npm test` and `npm run demo:tools`)
+| Tool | Input | Returns |
+| --- | --- | --- |
+| `get_total_expenses` | nothing | Total spent and number of expenses |
+| `get_category_expenses` | `category` (text) | Category total, or `found: false` with the list of real categories |
+| `get_expense_breakdown` | nothing | Total per category (highest first), share of spending, highest category |
+| `get_budget_status` | `proposedAmount` (optional, positive) | Budget, spent, remaining; with an amount: fits or not, and by how much |
+| `add_expense` *(bonus)* | `category`, `amount` (positive) | Added expense, or a refusal if not allowed |
+
+`get_budget_status` adds an **optional** `proposedAmount`. The brief allows this so the "another INR 8,000" question is answered by code.
+
+### Reference values (checked by tests)
 
 | Category | Amount (INR) |
 | --- | ---: |
@@ -87,45 +190,44 @@ src/
 | **Total** | **13,500** |
 | **Remaining budget** | **6,500** |
 
-## Design notes
+### Bonus: how permission works
 
-- **Deterministic numbers:** totals, groupings, remaining balance and the proposed-purchase check are
-  computed in JavaScript. The system prompt forbids the model from estimating or calculating.
-- **Grouping accumulates amounts**, not record counts; ties for the highest category are reported.
-- **Unknown categories** return a consistent `found: false` result (not a silent zero) with the list
-  of recorded categories, so "rent" is answered as "no recorded category".
-- **Facts vs advice:** suggestions must be based on `get_expense_breakdown` and labelled as suggestions.
-- **Multiple tool calls:** combined questions trigger several tools; no keyword routing is used.
-- **Bonus authorization is enforced in code:** the `add_expense` callback checks
-  `config.configurable.authorizeExpenseChanges`, which only the HTTP request body can set. The model
-  cannot grant itself permission. Added expenses are stored in memory and **reset on restart**.
+- The AI cannot give itself permission. The check is in the code, not in the AI's instructions.
+- Permission comes only from `"authorizeExpenseChanges": true` in the request body.
+- Without it, `add_expense` refuses and the data does not change.
+- Added expenses are kept in memory only. They **reset when the server restarts**.
 
-Example server log:
-```
-[tool] get_expense_breakdown input={} -> 5 categories, highest: shopping
-[tool] get_budget_status input={} -> remaining INR 6,500
-[expenses] 2 tool call(s): get_expense_breakdown({}) -> success, get_budget_status({}) -> success
-```
+## Quality and tests
 
-## Acceptance tests
+`npm test` runs **12 offline tests**. They check every reference value, the over-budget case, unknown categories, that the starting data never changes, the permission check, and the HTTP responses.
 
-| Prompt | Expected result | Covered by |
+| Acceptance test | Expected | Checked by |
 | --- | --- | --- |
-| How much have I spent? | INR 13,500 | `npm run requests`, `npm test` |
-| How much did I spend on food? | INR 2,200 | `npm run requests`, `npm test` |
-| Which category is highest? | Shopping | `npm run requests`, `npm test` |
-| How much budget remains? | INR 6,500 | `npm run requests`, `npm test` |
-| Can I spend another INR 8,000? | Exceeds budget by INR 1,500 | `npm run requests`, `npm test` |
-| How can I reduce expenses? | Suggestions grounded in breakdown | `npm run requests` |
-| How much did I spend on rent? | No recorded category | `npm run requests`, `npm test` |
-| Bonus: add expense with / without authorization | Added / refused | `npm run requests`, `npm test` |
+| How much have I spent? | INR 13,500 | tests + `npm run requests` |
+| How much did I spend on food? | INR 2,200 | tests + `npm run requests` |
+| Which category is highest? | Shopping | tests + `npm run requests` |
+| How much budget remains? | INR 6,500 | tests + `npm run requests` |
+| Can I spend another INR 8,000? | Over budget by INR 1,500 | tests + `npm run requests` |
+| How can I reduce expenses? | Tips based on the breakdown | `npm run requests` |
+| How much did I spend on rent? | No such category recorded | tests + `npm run requests` |
+| Bonus: add an expense with / without permission | Added / refused | tests + `npm run requests` |
 
-## Requirement checklist
+Requirement checklist:
 
-- [x] Four independent custom tools with Zod schemas
-- [x] JavaScript calculations, not LLM arithmetic
+- [x] Four separate custom tools with Zod input checks
+- [x] JavaScript does the maths, not the AI
 - [x] All tools registered with one agent
-- [x] Multiple tool calls for combined questions
-- [x] Unknown categories handled; suggestions grounded in data
-- [x] Only final natural-language text returned
-- [x] Bonus: `add_expense` with positive-amount validation and explicit authorization; resets on restart
+- [x] Several tool calls for combined questions
+- [x] Unknown categories handled; tips based on real data
+- [x] Only the final text returned
+- [x] Bonus: `add_expense` with positive-amount checks and real permission; resets on restart
+
+## Releases
+
+| Version | Date | Notes |
+| --- | --- | --- |
+| 1.0.0 | 2026-12-01 | First complete version, including the bonus |
+
+## License
+
+MIT — see [LICENSE](../LICENSE).
