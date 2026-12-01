@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/assignments-6%20of%206%20complete-brightgreen" alt="6 of 6 complete" />
-  <img src="https://img.shields.io/badge/tests-71%20passing-brightgreen" alt="71 tests passing" />
+  <img src="https://img.shields.io/badge/tests-74%20passing-brightgreen" alt="74 tests passing" />
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node 20+" />
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20LangChain%20%7C%20Tavily-4285F4" alt="Gemini, LangChain, Tavily" />
@@ -21,7 +21,7 @@
 
 | # | Project | Endpoint | Main idea | Level | Tests | Bonus |
 | --- | --- | --- | --- | --- | ---: | --- |
-| 01 | [Customer Support Assistant](01-customer-support) | `POST /support/reply` | Gemini SDK | Easy | 9 | — |
+| 01 | [Customer Support Assistant](01-customer-support) | `POST /support/reply` | Gemini SDK | Easy | 12 | — |
 | 02 | [Interview Feedback System](02-interview-evaluator) | `POST /interview/evaluate` | LangChain `invoke` | Easy–Medium | 9 | Done |
 | 03 | [Career Research Assistant](03-career-research) | `POST /career/analyze` | Agent + Tavily search | Medium | 11 | Done |
 | 04 | [University Helpdesk](04-university-helpdesk) | `POST /helpdesk/chat` | One custom tool | Medium | 13 | — |
@@ -98,7 +98,7 @@ docs/       banner, test results and a screenshots folder
 
 | Check | Result |
 | --- | --- |
-| Offline tests | **71 passing**, 0 failing (`npm test` in each folder) |
+| Offline tests | **74 passing**, 0 failing (`npm test` in each folder) |
 | Real AI client check | Each project was started with a fake key. The real request reached Google and the API returned a clean **502** |
 | Secrets | No keys in the repository. `.env` is ignored by Git |
 

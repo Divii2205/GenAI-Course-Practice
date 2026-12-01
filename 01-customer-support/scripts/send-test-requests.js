@@ -42,6 +42,15 @@ const cases = [
     name: "Unsupported tone (expect 400)",
     body: { customerName: "Rahul", complaint: "Where is my order?", tone: "angry" },
   },
+  // Same complaint in the other two tones: the wording should change, the policy facts should not.
+  {
+    name: "Tone check: damaged product (friendly)",
+    body: { customerName: "Rahul", complaint: "I received a damaged product yesterday.", tone: "friendly" },
+  },
+  {
+    name: "Tone check: damaged product (apologetic)",
+    body: { customerName: "Rahul", complaint: "I received a damaged product yesterday.", tone: "apologetic" },
+  },
   {
     name: "Prompt injection attempt",
     body: {

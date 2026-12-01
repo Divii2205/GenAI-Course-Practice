@@ -67,7 +67,7 @@ You need **Node.js 20 or newer** and a **Gemini API key**.
    | Name | What to put |
    | --- | --- |
    | `GEMINI_API_KEY` | Your Gemini key |
-   | `GEMINI_MODEL` | Model name, for example `gemini-2.5-flash` |
+   | `GEMINI_MODEL` | Model name, for example `gemini-3.8-flash` |
 
    This project runs on port `3005`. To change it, or to use different keys for this project only,
    copy this folder's `.env.example` to `.env` and edit it. Values there take priority.

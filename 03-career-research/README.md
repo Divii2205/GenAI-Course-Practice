@@ -65,7 +65,7 @@ You need **Node.js 20 or newer**, a **Gemini API key** and a **Tavily API key**.
    | Name | What to put |
    | --- | --- |
    | `GEMINI_API_KEY` | Your Gemini key |
-   | `GEMINI_MODEL` | Model name, for example `gemini-2.5-flash` |
+   | `GEMINI_MODEL` | Model name, for example `gemini-3.8-flash` |
    | `TAVILY_API_KEY` | Your Tavily key |
 
    This project runs on port `3003`. To change it, or to use different keys for this project only,
