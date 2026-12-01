@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550" role="img" aria-label="Test results: 13 passing">
-  <rect width="1000" height="550" rx="16" fill="#111827"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-label="Test results: 20 passing">
+  <rect width="1000" height="760" rx="16" fill="#111827"/>
   <circle cx="32" cy="28" r="7" fill="#f87171"/><circle cx="56" cy="28" r="7" fill="#fbbf24"/><circle cx="80" cy="28" r="7" fill="#4ade80"/>
   <text x="110" y="34" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">04-university-helpdesk — npm test (offline, no API keys)</text>
-  <text x="40" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#4ade80">13 passing · 0 failing</text>
-  <text x="960" y="84" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">1148 ms · Node 22.13.0</text>
+  <text x="40" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#4ade80">20 passing · 0 failing</text>
+  <text x="960" y="84" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">1312 ms · Node 22.13.0</text>
   <text x="40" y="130" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
   <text x="68" y="130" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">valid settings are accepted and the default port is 3004</text>
   <text x="40" y="160" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
@@ -30,4 +30,18 @@
   <text x="68" y="460" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">HTTP: 200, 400 and 502 behaviour</text>
   <text x="40" y="490" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
   <text x="68" y="490" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">test\\helpers\\scripted-model.js</text>
+  <text x="40" y="520" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="520" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">the first model is used when it works</text>
+  <text x="40" y="550" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="550" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">a busy model is skipped and the next model answers</text>
+  <text x="40" y="580" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="580" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">a model with no daily quota left is skipped on later calls</text>
+  <text x="40" y="610" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="610" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">a model name that does not exist is skipped for good</text>
+  <text x="40" y="640" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="640" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">a model that does not reply in time counts as busy</text>
+  <text x="40" y="670" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="670" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">other errors are not hidden, and the last error is thrown when all models fail</text>
+  <text x="40" y="700" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="700" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">inside an agent, a busy model is skipped and a backup model answers</text>
 </svg>

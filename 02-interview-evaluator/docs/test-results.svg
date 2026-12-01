@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-label="Test results: 9 passing">
-  <rect width="1000" height="430" rx="16" fill="#111827"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-label="Test results: 15 passing">
+  <rect width="1000" height="610" rx="16" fill="#111827"/>
   <circle cx="32" cy="28" r="7" fill="#f87171"/><circle cx="56" cy="28" r="7" fill="#fbbf24"/><circle cx="80" cy="28" r="7" fill="#4ade80"/>
   <text x="110" y="34" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">02-interview-evaluator — npm test (offline, no API keys)</text>
-  <text x="40" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#4ade80">9 passing · 0 failing</text>
-  <text x="960" y="84" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">734 ms · Node 22.13.0</text>
+  <text x="40" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#4ade80">15 passing · 0 failing</text>
+  <text x="960" y="84" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">1190 ms · Node 22.13.0</text>
   <text x="40" y="130" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
   <text x="68" y="130" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">valid settings are accepted and the default port is 3002</text>
   <text x="40" y="160" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
@@ -22,4 +22,16 @@
   <text x="68" y="340" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">invalid input returns 400 without calling the model</text>
   <text x="40" y="370" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
   <text x="68" y="370" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">model failure or empty output returns 502</text>
+  <text x="40" y="400" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="400" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">the first model is used when it works</text>
+  <text x="40" y="430" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="430" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">a busy model is skipped and the next model answers</text>
+  <text x="40" y="460" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="460" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">a model with no daily quota left is skipped on later calls</text>
+  <text x="40" y="490" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="490" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">a model name that does not exist is skipped for good</text>
+  <text x="40" y="520" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="520" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">a model that does not reply in time counts as busy</text>
+  <text x="40" y="550" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="550" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">other errors are not hidden, and the last error is thrown when all models fail</text>
 </svg>
