@@ -12,6 +12,7 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Editor folders
+# Editor / local tool folders
 .vscode/
 .idea/
+.claude/
