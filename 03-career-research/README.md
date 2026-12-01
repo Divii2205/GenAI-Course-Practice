@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/LangChain-agent-1C3C3C" alt="LangChain agent" />
   <img src="https://img.shields.io/badge/search-Tavily-5B5BD6" alt="Tavily" />
-  <img src="https://img.shields.io/badge/tests-16%20passing-brightgreen" alt="16 tests passing" />
+  <img src="https://img.shields.io/badge/tests-17%20passing-brightgreen" alt="17 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -181,7 +181,7 @@ How a request flows:
 
 ## Quality and tests
 
-`npm test` runs **16 offline tests**. They drive the real agent loop with a scripted model and a fake search tool, so no keys are needed.
+`npm test` runs **17 offline tests**. They drive the real agent loop with a scripted model and a fake search tool, so no keys are needed.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |

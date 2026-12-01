@@ -28,7 +28,26 @@ export function isBusyOrQuotaError(error) {
 }
 
 const shortReason = (error) =>
-  isDailyQuotaError(error) ? "daily quota used up" : /503|UNAVAILABLE|high demand|overloaded/i.test(errorText(error)) ? "busy" : "rate limited";
+  isDailyQuotaError(error)
+    ? "daily quota used up"
+    : /No reply within/.test(errorText(error))
+      ? "no reply in time"
+      : /503|UNAVAILABLE|high demand|overloaded/i.test(errorText(error))
+        ? "busy"
+        : "rate limited";
+
+/** Rejects with a "busy" (503) error if the call takes longer than `ms`, and aborts it when possible. */
+export function withTimeout(start, ms) {
+  const controller = new AbortController();
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(Object.assign(new Error(`No reply within ${ms / 1000}s (model busy)`), { status: 503 }));
+    }, ms);
+  });
+  return Promise.race([start(controller.signal), timeout]).finally(() => clearTimeout(timer));
+}
 
 /**
  * Creates one chat model per model name (once, at start-up) and a runner that tries
@@ -39,19 +58,23 @@ export function createModelPool({
   models,
   temperature = 0,
   tag = "model",
+  timeoutMs = 60000,
   createModel = (model) => new ChatGoogle({ model, apiKey, temperature, maxRetries: 1 }),
 }) {
   if (!Array.isArray(models) || models.length === 0) throw new Error("At least one model is required.");
   const instances = new Map(models.map((name) => [name, createModel(name)]));
   const exhausted = new Set();
 
-  /** Runs `call(chatModel, name)` with the first model that works. */
+  /**
+   * Runs `call(chatModel, name, signal)` with the first model that works.
+   * A model that does not answer within `timeoutMs` counts as busy.
+   */
   async function run(call) {
     let lastError;
     for (const name of models) {
       if (exhausted.has(name)) continue;
       try {
-        const result = await call(instances.get(name), name);
+        const result = await withTimeout((signal) => call(instances.get(name), name, signal), timeoutMs);
         console.log(`[${tag}] reply from ${name}`);
         return result;
       } catch (error) {
@@ -68,7 +91,7 @@ export function createModelPool({
     primary: instances.get(models[0]),
     run,
     /** For plain calls: pool.invoke(messages). */
-    invoke: (messages, options) => run((model) => model.invoke(messages, options)),
+    invoke: (messages, options) => run((model, _name, signal) => model.invoke(messages, { ...options, signal })),
     /** For agents: wraps every model call made by createAgent. */
     middleware: () =>
       createMiddleware({

@@ -45,6 +45,16 @@ test("other errors (like a bad key) are not hidden by the fallback", async () =>
   assert.deepEqual(tried, ["a"]);
 });
 
+test("a model that does not reply in time counts as busy", async () => {
+  const result = await withModelFallback(
+    ["slow", "fast"],
+    (model) => (model === "slow" ? new Promise(() => {}) : Promise.resolve("fast reply")),
+    new Set(),
+    20
+  );
+  assert.equal(result, "fast reply");
+});
+
 test("when every model fails, the last error is thrown", async () => {
   await assert.rejects(() => withModelFallback(["a", "b"], async () => { throw busy(); }), /high demand/);
   assert.equal(isTemporaryError({ message: "RESOURCE_EXHAUSTED" }), true);

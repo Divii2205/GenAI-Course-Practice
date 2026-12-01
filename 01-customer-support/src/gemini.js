@@ -24,22 +24,36 @@ export function isTemporaryError(error) {
   return /UNAVAILABLE|RESOURCE_EXHAUSTED|quota|high demand|overloaded/i.test(errorText(error));
 }
 
+/** Rejects with a "busy" (503) error if the call takes longer than `ms`, and aborts it. */
+export function withTimeout(start, ms) {
+  const controller = new AbortController();
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(Object.assign(new Error(`No reply within ${ms / 1000}s (model busy)`), { status: 503 }));
+    }, ms);
+  });
+  return Promise.race([start(controller.signal), timeout]).finally(() => clearTimeout(timer));
+}
+
 /**
- * Tries `call(modelName)` with each model in order and returns the first answer.
+ * Tries `call(modelName, signal)` with each model in order and returns the first answer.
  * Models whose daily quota is used up are remembered in `exhausted` and skipped.
+ * A model that does not answer within `timeoutMs` counts as busy.
  */
-export async function withModelFallback(models, call, exhausted = new Set()) {
+export async function withModelFallback(models, call, exhausted = new Set(), timeoutMs = 60000) {
   let lastError;
   for (const model of models) {
     if (exhausted.has(model)) continue;
     try {
-      const result = await call(model);
+      const result = await withTimeout((signal) => call(model, signal), timeoutMs);
       console.log(`[support] reply from ${model}`);
       return result;
     } catch (error) {
       if (!isTemporaryError(error)) throw error;
       if (isDailyQuotaError(error)) exhausted.add(model);
-      const reason = isDailyQuotaError(error) ? "daily quota used up" : "busy";
+      const reason = isDailyQuotaError(error) ? "daily quota used up" : /No reply within/.test(error.message) ? "no reply in time" : "busy";
       console.warn(`[support] ${model} unavailable (${reason}), trying the next model`);
       lastError = error;
     }
@@ -58,13 +72,14 @@ export function createReplyGenerator({ apiKey, models }) {
   return async function generateReply({ customerName, complaint, tone }) {
     const response = await withModelFallback(
       models,
-      (model) =>
+      (model, signal) =>
         ai.models.generateContent({
           model,
           contents: buildUserPrompt({ customerName, complaint, tone }),
           config: {
             systemInstruction: SYSTEM_INSTRUCTION,
             temperature: 0.4,
+            abortSignal: signal,
           },
         }),
       exhausted

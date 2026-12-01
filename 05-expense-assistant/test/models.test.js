@@ -47,6 +47,13 @@ test("a model with no daily quota left is skipped on later calls", async () => {
   assert.deepEqual(pool.exhaustedModels(), ["a"]);
 });
 
+test("a model that does not reply in time counts as busy", async () => {
+  const slow = { invoke: () => new Promise(() => {}) };
+  const fast = { invoke: async () => "fast reply" };
+  const pool = createModelPool({ models: ["slow", "fast"], timeoutMs: 20, createModel: (n) => (n === "slow" ? slow : fast) });
+  assert.equal(await pool.invoke([]), "fast reply");
+});
+
 test("other errors are not hidden, and the last error is thrown when all models fail", async () => {
   const { pool, fakes } = poolWith({ a: new Error("API key not valid"), b: "ok" });
   await assert.rejects(() => pool.invoke([]), /API key not valid/);

@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/LangChain-agent-1C3C3C" alt="LangChain agent" />
   <img src="https://img.shields.io/badge/tool-Zod%20validated-3E67B1" alt="Zod" />
-  <img src="https://img.shields.io/badge/tests-18%20passing-brightgreen" alt="18 tests passing" />
+  <img src="https://img.shields.io/badge/tests-19%20passing-brightgreen" alt="19 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -180,7 +180,7 @@ Note: the JavaScript name is `universityInformationTool`. The AI only sees the t
 
 ## Quality and tests
 
-`npm test` runs **18 offline tests**. They cover the lookup, Zod checks, the real agent loop (driven by a scripted model) and the HTTP responses.
+`npm test` runs **19 offline tests**. They cover the lookup, Zod checks, the real agent loop (driven by a scripted model) and the HTTP responses.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |
