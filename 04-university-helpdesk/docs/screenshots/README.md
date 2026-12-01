@@ -1,23 +1,69 @@
-# Screenshots
+# Screenshots — live run, 2 December 2026
 
-Put your screenshots in this folder. The course asks for at least five tested requests per assignment, plus terminal logs that show the tools really ran.
+These were made from a real run with real Gemini keys.
+Terminal 2 shows each request and its response (`npm run requests`).
+Terminal 1 shows the server log, including every tool call the agent really made.
 
-## How to take them
+The free Gemini plan has a small daily limit per model, so some replies came from a backup model.
+The server log shows which model gave each reply. No API key appears in any image.
 
-1. Start the server: `npm start` (it runs on port 3004).
-2. In a second terminal, run `npm run requests`, or send each request from Postman.
-3. Take a screenshot of each response.
-4. Take a screenshot of the **server** terminal too. It shows every tool call.
-5. Check that no API key is visible before you save.
+## Requests and responses
 
-## Suggested file names
+| # | Request | Screenshot |
+| --- | --- | --- |
+| 1 | Can i enter the library at 9 pm | [01-can-i-enter-the-library-at-9-pm.png](01-can-i-enter-the-library-at-9-pm.png) |
+| 2 | What time does the library close | [02-what-time-does-the-library-close.png](02-what-time-does-the-library-close.png) |
+| 3 | When must i pay fees | [03-when-must-i-pay-fees.png](03-when-must-i-pay-fees.png) |
+| 4 | Is 70 attendance enough | [04-is-70-attendance-enough.png](04-is-70-attendance-enough.png) |
+| 5 | What happens if my attendance is 70 | [05-what-happens-if-my-attendance-is-70.png](05-what-happens-if-my-attendance-is-70.png) |
+| 6 | When are exams and fees due | [06-when-are-exams-and-fees-due.png](06-when-are-exams-and-fees-due.png) |
+| 7 | What is the hostel wi fi password | [07-what-is-the-hostel-wi-fi-password.png](07-what-is-the-hostel-wi-fi-password.png) |
+| 8 | Am i guaranteed a scholarship with 9 2 cgpa | [08-am-i-guaranteed-a-scholarship-with-9-2-cgpa.png](08-am-i-guaranteed-a-scholarship-with-9-2-cgpa.png) |
+| 9 | If i submit my assignment 2 days late what is the penalty | [09-if-i-submit-my-assignment-2-days-late-what-is-the-penalty.png](09-if-i-submit-my-assignment-2-days-late-what-is-the-penalty.png) |
+| 10 | Empty prompt | [10-empty-prompt.png](10-empty-prompt.png) |
 
-| File | Request |
-| --- | --- |
-| 01-library-at-9-pm.png | Library at 9 PM |
-| 02-fee-deadline.png | Fee deadline |
-| 03-70-attendance.png | 70% attendance |
-| 04-exams-and-fees-together.png | Exams and fees together |
-| 05-hostel-wi-fi-password.png | Hostel Wi-Fi password |
-| 06-scholarship-with-9-2-cgpa.png | Scholarship with 9.2 CGPA |
-| server-tool-logs.png | Server terminal showing the tool calls |
+## Server log (tool calls)
+
+![Server log](server-log.png)
+
+## All response screenshots
+
+### Can i enter the library at 9 pm
+
+![Can i enter the library at 9 pm](01-can-i-enter-the-library-at-9-pm.png)
+
+### What time does the library close
+
+![What time does the library close](02-what-time-does-the-library-close.png)
+
+### When must i pay fees
+
+![When must i pay fees](03-when-must-i-pay-fees.png)
+
+### Is 70 attendance enough
+
+![Is 70 attendance enough](04-is-70-attendance-enough.png)
+
+### What happens if my attendance is 70
+
+![What happens if my attendance is 70](05-what-happens-if-my-attendance-is-70.png)
+
+### When are exams and fees due
+
+![When are exams and fees due](06-when-are-exams-and-fees-due.png)
+
+### What is the hostel wi fi password
+
+![What is the hostel wi fi password](07-what-is-the-hostel-wi-fi-password.png)
+
+### Am i guaranteed a scholarship with 9 2 cgpa
+
+![Am i guaranteed a scholarship with 9 2 cgpa](08-am-i-guaranteed-a-scholarship-with-9-2-cgpa.png)
+
+### If i submit my assignment 2 days late what is the penalty
+
+![If i submit my assignment 2 days late what is the penalty](09-if-i-submit-my-assignment-2-days-late-what-is-the-penalty.png)
+
+### Empty prompt
+
+![Empty prompt](10-empty-prompt.png)

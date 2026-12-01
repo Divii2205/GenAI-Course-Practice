@@ -42,11 +42,13 @@
 
 ## Screenshots
 
-| What | File |
+From a live run with real keys (2 December 2026). See the full gallery in [docs/screenshots](docs/screenshots/README.md).
+
+| What | Image |
 | --- | --- |
-| Offline test run (real output) | ![Test results](docs/test-results.svg) |
-| API responses from `npm run requests` | Add your own to `docs/screenshots/` — see [docs/TESTING.md](../docs/TESTING.md) |
-| Server log showing tool calls | Add your own to `docs/screenshots/` |
+| Example response: Price of macbook air | ![Price of macbook air](docs/screenshots/01-price-of-macbook-air.png) |
+| Server log with real tool calls | ![Server log](docs/screenshots/server-log.png) |
+| Offline test run | ![Test results](docs/test-results.svg) |
 
 ## Getting started
 

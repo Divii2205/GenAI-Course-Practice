@@ -43,10 +43,13 @@
 
 ## Screenshots
 
-| What | File |
+From a live run with real keys (2 December 2026). See the full gallery in [docs/screenshots](docs/screenshots/README.md).
+
+| What | Image |
 | --- | --- |
-| Offline test run (real output) | ![Test results](docs/test-results.svg) |
-| API responses and server tool logs | Add your own to `docs/screenshots/` — see [docs/screenshots/README.md](docs/screenshots/README.md) |
+| Example response: How much have i spent | ![How much have i spent](docs/screenshots/01-prompt-how-much-have-i-spent.png) |
+| Server log with real tool calls | ![Server log](docs/screenshots/server-log.png) |
+| Offline test run | ![Test results](docs/test-results.svg) |
 
 ## Getting started
 

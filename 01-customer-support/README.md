@@ -46,10 +46,13 @@
 
 ## Screenshots
 
-| What | File |
+From a live run with real keys (2 December 2026). See the full gallery in [docs/screenshots](docs/screenshots/README.md).
+
+| What | Image |
 | --- | --- |
-| Offline test run (real output) | ![Test results](docs/test-results.svg) |
-| API responses from `npm run requests` | Add your own to `docs/screenshots/` — see the list in [docs/screenshots/README.md](docs/screenshots/README.md) |
+| Example response: Damaged product | ![Damaged product](docs/screenshots/01-damaged-product.png) |
+| Server log | ![Server log](docs/screenshots/server-log.png) |
+| Offline test run | ![Test results](docs/test-results.svg) |
 
 ## Getting started
 

@@ -42,10 +42,13 @@
 
 ## Screenshots
 
-| What | File |
+From a live run with real keys (2 December 2026). See the full gallery in [docs/screenshots](docs/screenshots/README.md).
+
+| What | Image |
 | --- | --- |
-| Offline test run (real output) | ![Test results](docs/test-results.svg) |
-| API responses and server tool logs | Add your own to `docs/screenshots/` — see [docs/screenshots/README.md](docs/screenshots/README.md) |
+| Example response: Can i enter the library at 9 pm | ![Can i enter the library at 9 pm](docs/screenshots/01-can-i-enter-the-library-at-9-pm.png) |
+| Server log with real tool calls | ![Server log](docs/screenshots/server-log.png) |
+| Offline test run | ![Test results](docs/test-results.svg) |
 
 ## Getting started
 

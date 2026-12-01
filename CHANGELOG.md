@@ -6,6 +6,8 @@ All notable changes to this repository are listed here.
 
 ### Added
 
+- Live-run screenshots for all six projects (55 responses, plus server logs with real tool calls) in each `docs/screenshots/`.
+- Project 06: every combined price now comes from `calculate_bundle_price`, and online prices are quoted as the source shows them, each with its own link.
 - Backup Gemini models. Set `GEMINI_FALLBACK_MODELS` and, when the main model is busy or its free daily quota is used up, the next model answers. A model with no quota left is skipped until the server restarts. A model that does not answer within 60 seconds counts as busy. A backup model name that no longer exists is skipped. Other errors are never hidden.
 - The server log shows which model gave each reply.
 - Assignment 01 sends the same complaint in all three tones, to show the facts stay the same.

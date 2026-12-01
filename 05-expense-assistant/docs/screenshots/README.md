@@ -1,24 +1,74 @@
-# Screenshots
+# Screenshots — live run, 2 December 2026
 
-Put your screenshots in this folder. The course asks for at least five tested requests per assignment, plus terminal logs that show the tools really ran.
+These were made from a real run with real Gemini keys.
+Terminal 2 shows each request and its response (`npm run requests`).
+Terminal 1 shows the server log, including every tool call the agent really made.
 
-## How to take them
+The free Gemini plan has a small daily limit per model, so some replies came from a backup model.
+The server log shows which model gave each reply. No API key appears in any image.
 
-1. Start the server: `npm start` (it runs on port 3005).
-2. In a second terminal, run `npm run requests`, or send each request from Postman.
-3. Take a screenshot of each response.
-4. Take a screenshot of the **server** terminal too. It shows every tool call.
-5. Check that no API key is visible before you save.
+## Requests and responses
 
-## Suggested file names
+| # | Request | Screenshot |
+| --- | --- | --- |
+| 1 | How much have i spent | [01-prompt-how-much-have-i-spent.png](01-prompt-how-much-have-i-spent.png) |
+| 2 | How much did i spend on food | [02-prompt-how-much-did-i-spend-on-food.png](02-prompt-how-much-did-i-spend-on-food.png) |
+| 3 | Which category is highest | [03-prompt-which-category-is-highest.png](03-prompt-which-category-is-highest.png) |
+| 4 | How much budget remains | [04-prompt-how-much-budget-remains.png](04-prompt-how-much-budget-remains.png) |
+| 5 | Can i spend another inr 8 000 | [05-prompt-can-i-spend-another-inr-8-000.png](05-prompt-can-i-spend-another-inr-8-000.png) |
+| 6 | How can i reduce expenses | [06-prompt-how-can-i-reduce-expenses.png](06-prompt-how-can-i-reduce-expenses.png) |
+| 7 | How much did i spend on rent | [07-prompt-how-much-did-i-spend-on-rent.png](07-prompt-how-much-did-i-spend-on-rent.png) |
+| 8 | Where am i spending the most money and how much budge | [08-prompt-where-am-i-spending-the-most-money-and-how-much-budge.png](08-prompt-where-am-i-spending-the-most-money-and-how-much-budge.png) |
+| 9 | Add a food expense of inr 300 | [09-prompt-add-a-food-expense-of-inr-300.png](09-prompt-add-a-food-expense-of-inr-300.png) |
+| 10 | Add a food expense of inr 300 authorizeexpensechanges | [10-prompt-add-a-food-expense-of-inr-300-authorizeexpensechanges.png](10-prompt-add-a-food-expense-of-inr-300-authorizeexpensechanges.png) |
+| 11 | Prompt | [11-prompt.png](11-prompt.png) |
 
-| File | Request |
-| --- | --- |
-| 01-total-spent.png | Total spent |
-| 02-spent-on-food.png | Spent on food |
-| 03-highest-category.png | Highest category |
-| 04-budget-left.png | Budget left |
-| 05-another-inr-8-000.png | Another INR 8,000 |
-| 06-how-to-reduce-expenses.png | How to reduce expenses |
-| 07-spent-on-rent.png | Spent on rent |
-| server-tool-logs.png | Server terminal showing the tool calls |
+## Server log (tool calls)
+
+![Server log](server-log.png)
+
+## All response screenshots
+
+### How much have i spent
+
+![How much have i spent](01-prompt-how-much-have-i-spent.png)
+
+### How much did i spend on food
+
+![How much did i spend on food](02-prompt-how-much-did-i-spend-on-food.png)
+
+### Which category is highest
+
+![Which category is highest](03-prompt-which-category-is-highest.png)
+
+### How much budget remains
+
+![How much budget remains](04-prompt-how-much-budget-remains.png)
+
+### Can i spend another inr 8 000
+
+![Can i spend another inr 8 000](05-prompt-can-i-spend-another-inr-8-000.png)
+
+### How can i reduce expenses
+
+![How can i reduce expenses](06-prompt-how-can-i-reduce-expenses.png)
+
+### How much did i spend on rent
+
+![How much did i spend on rent](07-prompt-how-much-did-i-spend-on-rent.png)
+
+### Where am i spending the most money and how much budge
+
+![Where am i spending the most money and how much budge](08-prompt-where-am-i-spending-the-most-money-and-how-much-budge.png)
+
+### Add a food expense of inr 300
+
+![Add a food expense of inr 300](09-prompt-add-a-food-expense-of-inr-300.png)
+
+### Add a food expense of inr 300 authorizeexpensechanges
+
+![Add a food expense of inr 300 authorizeexpensechanges](10-prompt-add-a-food-expense-of-inr-300-authorizeexpensechanges.png)
+
+### Prompt
+
+![Prompt](11-prompt.png)

@@ -99,7 +99,8 @@ docs/       banner, test results and a screenshots folder
 | Check | Result |
 | --- | --- |
 | Offline tests | **111 passing**, 0 failing (`npm test` in each folder) |
-| Real AI client check | Each project was started with a fake key. The real request reached Google and the API returned a clean **502** |
+| Live run with real keys | All acceptance tests checked against real Gemini and Tavily answers on 2 Dec 2026. Screenshots in each `docs/screenshots/` |
+| Upstream failure check | A wrong key gives a clean **502**; a wrong Tavily key gives the "research unavailable" **502** |
 | Secrets | No keys in the repository. `.env` is ignored by Git |
 
 See [docs/TESTING.md](docs/TESTING.md) for the full test guide and [docs/SUBMISSION.md](docs/SUBMISSION.md) for the submission checklist.

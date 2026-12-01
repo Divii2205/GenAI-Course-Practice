@@ -10,9 +10,9 @@ This maps every item from the course rules ([ASSIGNMENTS-OVERVIEW.md](../ASSIGNM
 | Source code, `package.json`, `.gitignore` and `.env.example` | Done | In every project folder |
 | README with setup, run commands and endpoint docs | Done | `README.md` in every project folder |
 | At least five tested requests per assignment | Done | `npm run requests` sends 7–11 requests per project |
-| Screenshots of responses | **You need to add these** | Run the requests with your keys and save images in each `docs/screenshots/` folder |
-| For agents, terminal logs showing real tool calls | Built in; **screenshot needed** | Projects 03–06 print every tool call in the server terminal |
-| No secrets or personal data in commits or screenshots | Done for code | `.env` is ignored. Check your screenshots before sharing |
+| Screenshots of responses | Done | Live run on 2 Dec 2026: 55 response screenshots across the six `docs/screenshots/` folders |
+| For agents, terminal logs showing real tool calls | Done | `server-log.png` in projects 03–06 shows every real tool call |
+| No secrets or personal data in commits or screenshots | Done | `.env` is ignored by Git. All logs were scanned: no key appears in any screenshot |
 
 ## Common rules
 
@@ -48,7 +48,8 @@ This maps every item from the course rules ([ASSIGNMENTS-OVERVIEW.md](../ASSIGNM
 
 ## Final steps before you submit
 
-1. Add your keys once to the shared `.env` in the main folder. Then in each project folder: `npm install`, `npm start` and `npm run requests`.
-2. Save the screenshots (responses, plus server logs for 03–06).
-3. Check no key or personal data is visible in any screenshot.
-4. Commit the screenshots and push.
+The live run and screenshots are done. What is left:
+
+1. Look through the screenshots in each `docs/screenshots/README.md` once yourself.
+2. Push the repository to GitHub (or zip the folder) and submit it the way your course asks.
+3. Never add the `.env` file to Git or to a zip you share.
