@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node 20+" />
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/LangChain-llm.invoke-1C3C3C" alt="LangChain" />
-  <img src="https://img.shields.io/badge/tests-6%20passing-brightgreen" alt="6 tests passing" />
+  <img src="https://img.shields.io/badge/tests-9%20passing-brightgreen" alt="9 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -50,17 +50,22 @@ You need **Node.js 20 or newer** and a **Gemini API key**.
    ```bash
    npm install
    ```
-2. Create your settings file:
+2. Add your keys **once** in the shared settings file in the main folder (one level up).
+   All six projects read it:
    ```bash
+   cd ..
    cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
+   cd 02-interview-evaluator
    ```
-3. Open `.env` and fill in the values:
+3. Open the main folder's `.env` and fill in the values:
 
    | Name | What to put |
    | --- | --- |
    | `GEMINI_API_KEY` | Your Gemini key |
    | `GEMINI_MODEL` | Model name, for example `gemini-2.5-flash` |
-   | `PORT` | Optional. Default is `3002` |
+
+   This project runs on port `3002`. To change it, or to use different keys for this project only,
+   copy this folder's `.env.example` to `.env` and edit it. Values there take priority.
 
 4. Start the server:
    ```bash
@@ -170,7 +175,7 @@ How a request flows:
 
 ## Quality and tests
 
-`npm test` runs **6 offline tests**. The model is replaced by a stand-in, so no key is needed.
+`npm test` runs **9 offline tests**. The model is replaced by a stand-in, so no key is needed.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |

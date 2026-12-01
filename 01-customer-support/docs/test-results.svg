@@ -1,19 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-label="Test results: 6 passing">
-  <rect width="1000" height="340" rx="16" fill="#111827"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-label="Test results: 9 passing">
+  <rect width="1000" height="430" rx="16" fill="#111827"/>
   <circle cx="32" cy="28" r="7" fill="#f87171"/><circle cx="56" cy="28" r="7" fill="#fbbf24"/><circle cx="80" cy="28" r="7" fill="#4ade80"/>
   <text x="110" y="34" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">01-customer-support — npm test (offline, no API keys)</text>
-  <text x="40" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#4ade80">6 passing · 0 failing</text>
-  <text x="960" y="84" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">1304 ms · Node 22.13.0</text>
+  <text x="40" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#4ade80">9 passing · 0 failing</text>
+  <text x="960" y="84" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" fill="#9ca3af">352 ms · Node 22.13.0</text>
   <text x="40" y="130" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
-  <text x="68" y="130" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">validation accepts a valid request and normalises tone</text>
+  <text x="68" y="130" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">valid settings are accepted and the default port is 3001</text>
   <text x="40" y="160" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
-  <text x="68" y="160" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">validation rejects missing, blank, non-string and unsupported values</text>
+  <text x="68" y="160" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">missing values and .env.example placeholders are rejected with a clear message</text>
   <text x="40" y="190" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
-  <text x="68" y="190" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">prompt keeps policy, tone and complaint in separate labelled sections</text>
+  <text x="68" y="190" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">the error message never contains a key value</text>
   <text x="40" y="220" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
-  <text x="68" y="220" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">POST /support/reply returns 200 with only the generated text</text>
+  <text x="68" y="220" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">validation accepts a valid request and normalises tone</text>
   <text x="40" y="250" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
-  <text x="68" y="250" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">invalid requests return 400 and never reach the model</text>
+  <text x="68" y="250" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">validation rejects missing, blank, non-string and unsupported values</text>
   <text x="40" y="280" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
-  <text x="68" y="280" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">upstream failures and empty answers return 502</text>
+  <text x="68" y="280" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">prompt keeps policy, tone and complaint in separate labelled sections</text>
+  <text x="40" y="310" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="310" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">POST /support/reply returns 200 with only the generated text</text>
+  <text x="40" y="340" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="340" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">invalid requests return 400 and never reach the model</text>
+  <text x="40" y="370" font-family="Consolas, Menlo, monospace" font-size="17" fill="#4ade80">✔</text>
+  <text x="68" y="370" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e5e7eb">upstream failures and empty answers return 502</text>
 </svg>

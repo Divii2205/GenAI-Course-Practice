@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/LangChain-agent-1C3C3C" alt="LangChain agent" />
   <img src="https://img.shields.io/badge/tools-4%20%2B%20bonus-3E67B1" alt="4 tools plus bonus" />
-  <img src="https://img.shields.io/badge/tests-12%20passing-brightgreen" alt="12 tests passing" />
+  <img src="https://img.shields.io/badge/tests-15%20passing-brightgreen" alt="15 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -55,17 +55,22 @@ You need **Node.js 20 or newer** and a **Gemini API key**.
    ```bash
    npm install
    ```
-2. Create your settings file:
+2. Add your keys **once** in the shared settings file in the main folder (one level up).
+   All six projects read it:
    ```bash
+   cd ..
    cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
+   cd 05-expense-assistant
    ```
-3. Open `.env` and fill in the values:
+3. Open the main folder's `.env` and fill in the values:
 
    | Name | What to put |
    | --- | --- |
    | `GEMINI_API_KEY` | Your Gemini key |
    | `GEMINI_MODEL` | Model name, for example `gemini-2.5-flash` |
-   | `PORT` | Optional. Default is `3005` |
+
+   This project runs on port `3005`. To change it, or to use different keys for this project only,
+   copy this folder's `.env.example` to `.env` and edit it. Values there take priority.
 
 4. Start the server:
    ```bash
@@ -199,7 +204,7 @@ Monthly budget: **INR 20,000**. All amounts are INR and belong to one month.
 
 ## Quality and tests
 
-`npm test` runs **12 offline tests**. They check every reference value, the over-budget case, unknown categories, that the starting data never changes, the permission check, and the HTTP responses.
+`npm test` runs **15 offline tests**. They check every reference value, the over-budget case, unknown categories, that the starting data never changes, the permission check, and the HTTP responses.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |

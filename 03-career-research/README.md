@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/LangChain-agent-1C3C3C" alt="LangChain agent" />
   <img src="https://img.shields.io/badge/search-Tavily-5B5BD6" alt="Tavily" />
-  <img src="https://img.shields.io/badge/tests-8%20passing-brightgreen" alt="8 tests passing" />
+  <img src="https://img.shields.io/badge/tests-11%20passing-brightgreen" alt="11 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -53,18 +53,23 @@ You need **Node.js 20 or newer**, a **Gemini API key** and a **Tavily API key**.
    ```bash
    npm install
    ```
-2. Create your settings file:
+2. Add your keys **once** in the shared settings file in the main folder (one level up).
+   All six projects read it:
    ```bash
+   cd ..
    cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
+   cd 03-career-research
    ```
-3. Open `.env` and fill in the values:
+3. Open the main folder's `.env` and fill in the values:
 
    | Name | What to put |
    | --- | --- |
    | `GEMINI_API_KEY` | Your Gemini key |
    | `GEMINI_MODEL` | Model name, for example `gemini-2.5-flash` |
    | `TAVILY_API_KEY` | Your Tavily key |
-   | `PORT` | Optional. Default is `3003` |
+
+   This project runs on port `3003`. To change it, or to use different keys for this project only,
+   copy this folder's `.env.example` to `.env` and edit it. Values there take priority.
 
 4. Start the server:
    ```bash
@@ -174,7 +179,7 @@ How a request flows:
 
 ## Quality and tests
 
-`npm test` runs **8 offline tests**. They drive the real agent loop with a scripted model and a fake search tool, so no keys are needed.
+`npm test` runs **11 offline tests**. They drive the real agent loop with a scripted model and a fake search tool, so no keys are needed.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |

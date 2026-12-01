@@ -2,6 +2,20 @@
 
 All notable changes to this repository are listed here.
 
+## [1.1.0] — 2026-12-01
+
+### Added
+
+- One shared `.env` in the main folder for all six projects. Add your keys once.
+- `.env.example` in the main folder.
+- Settings tests in every project (18 new tests, 71 in total).
+
+### Changed
+
+- Each project reads its own `.env` first, then the shared one. Its own values win.
+- Placeholder values such as `your-gemini-api-key-here` now count as missing, with a clear message.
+- Project `.env.example` files now only hold the port and optional overrides.
+
 ## [1.0.0] — 2026-12-01
 
 ### Added

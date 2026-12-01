@@ -19,7 +19,7 @@ This maps every item from the course rules ([ASSIGNMENTS-OVERVIEW.md](../ASSIGNM
 | Rule | Status | How |
 | --- | --- | --- |
 | JavaScript and Express; no frontend, database, RAG, embeddings, memory or LangGraph | Done | Plain Express + LangChain `createAgent` |
-| Keys in environment variables, never committed | Done | `.env` ignored, `.env.example` has placeholders |
+| Keys in environment variables, never committed | Done | One shared `.env` (ignored by Git); `.env.example` files have placeholders |
 | Check input before calling the AI; 400 for bad input | Done | `validation.js` in every project; tests prove the AI is not called |
 | 502 for failed AI calls or empty answers | Done | Every `app.js`; tests cover both cases |
 | 200 with a non-empty `response` string | Done | Every `app.js` |
@@ -35,7 +35,7 @@ This maps every item from the course rules ([ASSIGNMENTS-OVERVIEW.md](../ASSIGNM
 | LLM or agent implementation | 25 | Uses the right tool for each step: SDK → `invoke` → agent + search → custom tools → several tools + search |
 | Response accuracy and relevance | 20 | Facts come from policy, tools or search. Numbers come from JavaScript, not the AI |
 | Validation and error handling | 15 | Field checks, Zod tool checks, 400/413/502 handling, broken-JSON handling |
-| Code quality and documentation | 10 | Small single-purpose files, 53 offline tests, full READMEs and docs |
+| Code quality and documentation | 10 | Small single-purpose files, 71 offline tests, full READMEs and docs |
 
 ## Bonus tasks
 
@@ -48,7 +48,7 @@ This maps every item from the course rules ([ASSIGNMENTS-OVERVIEW.md](../ASSIGNM
 
 ## Final steps before you submit
 
-1. In each folder: `npm install`, add `.env`, run `npm start` and `npm run requests`.
+1. Add your keys once to the shared `.env` in the main folder. Then in each project folder: `npm install`, `npm start` and `npm run requests`.
 2. Save the screenshots (responses, plus server logs for 03–06).
 3. Check no key or personal data is visible in any screenshot.
 4. Commit the screenshots and push.

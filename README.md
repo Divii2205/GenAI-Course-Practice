@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/assignments-6%20of%206%20complete-brightgreen" alt="6 of 6 complete" />
-  <img src="https://img.shields.io/badge/tests-53%20passing-brightgreen" alt="53 tests passing" />
+  <img src="https://img.shields.io/badge/tests-71%20passing-brightgreen" alt="71 tests passing" />
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node 20+" />
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20LangChain%20%7C%20Tavily-4285F4" alt="Gemini, LangChain, Tavily" />
@@ -21,12 +21,12 @@
 
 | # | Project | Endpoint | Main idea | Level | Tests | Bonus |
 | --- | --- | --- | --- | --- | ---: | --- |
-| 01 | [Customer Support Assistant](01-customer-support) | `POST /support/reply` | Gemini SDK | Easy | 6 | — |
-| 02 | [Interview Feedback System](02-interview-evaluator) | `POST /interview/evaluate` | LangChain `invoke` | Easy–Medium | 6 | Done |
-| 03 | [Career Research Assistant](03-career-research) | `POST /career/analyze` | Agent + Tavily search | Medium | 8 | Done |
-| 04 | [University Helpdesk](04-university-helpdesk) | `POST /helpdesk/chat` | One custom tool | Medium | 10 | — |
-| 05 | [Smart Expense Assistant](05-expense-assistant) | `POST /expenses/chat` | Several custom tools | Medium–Hard | 12 | Done |
-| 06 | [Shopping Advisor](06-shopping-advisor) | `POST /shopping/chat` | Store tools + web search | Hard | 11 | Done |
+| 01 | [Customer Support Assistant](01-customer-support) | `POST /support/reply` | Gemini SDK | Easy | 9 | — |
+| 02 | [Interview Feedback System](02-interview-evaluator) | `POST /interview/evaluate` | LangChain `invoke` | Easy–Medium | 9 | Done |
+| 03 | [Career Research Assistant](03-career-research) | `POST /career/analyze` | Agent + Tavily search | Medium | 11 | Done |
+| 04 | [University Helpdesk](04-university-helpdesk) | `POST /helpdesk/chat` | One custom tool | Medium | 13 | — |
+| 05 | [Smart Expense Assistant](05-expense-assistant) | `POST /expenses/chat` | Several custom tools | Medium–Hard | 15 | Done |
+| 06 | [Shopping Advisor](06-shopping-advisor) | `POST /shopping/chat` | Store tools + web search | Hard | 14 | Done |
 
 Each folder is a complete project with its own README, settings example, tests and test-request script.
 The original assignment text is kept in each folder as `ASSIGNMENT.md`.
@@ -35,7 +35,7 @@ The original assignment text is kept in each folder as `ASSIGNMENT.md`.
 
 | Rule | How |
 | --- | --- |
-| Keys stay secret | Read from `.env`, which Git ignores. Each project has a `.env.example` with placeholders |
+| Keys stay secret | One shared `.env` in the main folder, which Git ignores. `.env.example` files show what to fill in |
 | Check input first | Bad requests get **400** and never reach the AI |
 | Handle AI failures | A failed or empty AI answer gets **502** with a simple message |
 | Clean success | **200** with `{ "response": "<text>" }` |
@@ -47,11 +47,18 @@ The original assignment text is kept in each folder as `ASSIGNMENT.md`.
 
 You need **Node.js 20 or newer**, a **Gemini API key**, and a **Tavily API key** for projects 03 and 06.
 
+**Step 1 — add your keys once.** All six projects share one settings file in this main folder:
+
+```bash
+cp .env.example .env            # Windows PowerShell: Copy-Item .env.example .env
+# open .env and add GEMINI_API_KEY, GEMINI_MODEL and TAVILY_API_KEY
+```
+
+**Step 2 — run any project:**
+
 ```bash
 cd 01-customer-support          # pick any project folder
 npm install
-cp .env.example .env            # Windows PowerShell: Copy-Item .env.example .env
-# open .env and add your keys and model name
 npm start                       # start the API
 npm run requests                # in a second terminal: send the acceptance tests
 npm test                        # offline tests, no keys needed
@@ -72,6 +79,7 @@ Each project uses its own port (3001 to 3006), so you can run them all at once.
 ├── docs/
 │   ├── TESTING.md            how to test and take screenshots
 │   └── SUBMISSION.md         course checklist and where each item is covered
+├── .env.example             shared settings template (copy to .env)
 ├── ASSIGNMENTS-OVERVIEW.md   original course rules and marking scheme
 ├── CHANGELOG.md
 └── LICENSE
@@ -90,7 +98,7 @@ docs/       banner, test results and a screenshots folder
 
 | Check | Result |
 | --- | --- |
-| Offline tests | **53 passing**, 0 failing (`npm test` in each folder) |
+| Offline tests | **71 passing**, 0 failing (`npm test` in each folder) |
 | Real AI client check | Each project was started with a fake key. The real request reached Google and the API returned a clean **502** |
 | Secrets | No keys in the repository. `.env` is ignored by Git |
 
@@ -100,6 +108,7 @@ See [docs/TESTING.md](docs/TESTING.md) for the full test guide and [docs/SUBMISS
 
 | Version | Date | Notes |
 | --- | --- | --- |
+| 1.1.0 | 2026-12-01 | One shared `.env` for all projects; settings tests added |
 | 1.0.0 | 2026-12-01 | All six assignments complete, with four bonus tasks |
 
 See [CHANGELOG.md](CHANGELOG.md) for details.

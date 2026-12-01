@@ -26,13 +26,13 @@ Current results:
 
 | Project | Tests |
 | --- | ---: |
-| 01 Customer Support | 6 passing |
-| 02 Interview Feedback | 6 passing |
-| 03 Career Research | 8 passing |
-| 04 University Helpdesk | 10 passing |
-| 05 Expense Assistant | 12 passing |
-| 06 Shopping Advisor | 11 passing |
-| **Total** | **53 passing** |
+| 01 Customer Support | 9 passing |
+| 02 Interview Feedback | 9 passing |
+| 03 Career Research | 11 passing |
+| 04 University Helpdesk | 13 passing |
+| 05 Expense Assistant | 15 passing |
+| 06 Shopping Advisor | 14 passing |
+| **Total** | **71 passing** |
 
 Projects 04, 05 and 06 also have a demo that shows the tools working without AI:
 
@@ -43,7 +43,7 @@ npm run demo:tools    # projects 05 and 06
 
 ## 2. Live requests (for screenshots)
 
-1. Add your keys to `.env` in the project folder.
+1. Add your keys once to the shared `.env` in the main folder (copy `.env.example` there).
 2. Terminal 1: `npm start`
 3. Terminal 2: `npm run requests`
 4. Take screenshots of the responses in terminal 2.

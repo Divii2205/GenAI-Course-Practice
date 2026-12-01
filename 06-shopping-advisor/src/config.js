@@ -1,15 +1,30 @@
 import dotenv from "dotenv";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-dotenv.config({ quiet: true });
+const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+// Settings are read from two places:
+// 1) this project's own .env (optional), then
+// 2) the shared .env in the main folder.
+// A value that is already set is never replaced, so the project's own file wins.
+dotenv.config({ path: path.join(projectDir, ".env"), quiet: true });
+dotenv.config({ path: path.join(projectDir, "..", ".env"), quiet: true });
+
+/** Treats empty values and the "your-..." placeholders from .env.example as missing. */
+function readValue(value) {
+  const trimmed = value?.trim();
+  return trimmed && !/^your-/i.test(trimmed) ? trimmed : undefined;
+}
 
 /**
  * Reads configuration from environment variables.
  * Throws a clear error (without printing any secret) when something is missing.
  */
 export function loadConfig(env = process.env) {
-  const apiKey = env.GEMINI_API_KEY?.trim();
-  const model = env.GEMINI_MODEL?.trim();
-  const tavilyApiKey = env.TAVILY_API_KEY?.trim();
+  const apiKey = readValue(env.GEMINI_API_KEY);
+  const model = readValue(env.GEMINI_MODEL);
+  const tavilyApiKey = readValue(env.TAVILY_API_KEY);
 
   const missing = [];
   if (!apiKey) missing.push("GEMINI_API_KEY");
@@ -17,10 +32,11 @@ export function loadConfig(env = process.env) {
   if (!tavilyApiKey) missing.push("TAVILY_API_KEY");
   if (missing.length > 0) {
     throw new Error(
-      `Missing required environment variable(s): ${missing.join(", ")}. ` +
-        "Copy .env.example to .env and fill in the values."
+      `Missing required setting(s): ${missing.join(", ")}. ` +
+        "Fill them in the shared .env in the main folder (or in a .env inside this project)."
     );
   }
 
+  // Each project has its own default port. Do not put PORT in the shared .env.
   return { apiKey, model, tavilyApiKey, port: Number(env.PORT) || 3006 };
 }
