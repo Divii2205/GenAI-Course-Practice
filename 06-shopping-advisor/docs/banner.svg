@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="AI Shopping Advisor">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#be123c"/>
+      <stop offset="1" stop-color="#fb7185"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="url(#g)"/>
+  <circle cx="1080" cy="60" r="140" fill="#ffffff" opacity="0.08"/>
+  <circle cx="1000" cy="290" r="90" fill="#ffffff" opacity="0.08"/>
+  <text x="64" y="92" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff" opacity="0.85" letter-spacing="3">GENAI COURSE PRACTICE · WEEK 1 · ASSIGNMENT 06</text>
+  <text x="64" y="160" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#ffffff">AI Shopping Advisor</text>
+  <text x="64" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#ffffff" opacity="0.92">Store lookups plus online price comparison</text>
+  <rect x="64" y="232" width="279" height="40" rx="20" fill="#000000" opacity="0.25"/>
+  <text x="80" y="259" font-family="Consolas, Menlo, monospace" font-size="20" fill="#ffffff">POST /shopping/chat</text>
+</svg>
