@@ -6,10 +6,10 @@ All notable changes to this repository are listed here.
 
 ### Added
 
-- Backup Gemini models. Set `GEMINI_FALLBACK_MODELS` and, when the main model is busy or its free daily quota is used up, the next model answers. A model with no quota left is skipped until the server restarts. A model that does not answer within 60 seconds counts as busy. Other errors are never hidden.
+- Backup Gemini models. Set `GEMINI_FALLBACK_MODELS` and, when the main model is busy or its free daily quota is used up, the next model answers. A model with no quota left is skipped until the server restarts. A model that does not answer within 60 seconds counts as busy. A backup model name that no longer exists is skipped. Other errors are never hidden.
 - The server log shows which model gave each reply.
 - Assignment 01 sends the same complaint in all three tones, to show the facts stay the same.
-- Tests for the fallback (105 tests in total).
+- Tests for the fallback (111 tests in total).
 
 ### Changed
 

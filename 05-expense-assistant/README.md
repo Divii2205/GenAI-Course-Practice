@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/LangChain-agent-1C3C3C" alt="LangChain agent" />
   <img src="https://img.shields.io/badge/tools-4%20%2B%20bonus-3E67B1" alt="4 tools plus bonus" />
-  <img src="https://img.shields.io/badge/tests-21%20passing-brightgreen" alt="21 tests passing" />
+  <img src="https://img.shields.io/badge/tests-22%20passing-brightgreen" alt="22 tests passing" />
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
@@ -206,7 +206,7 @@ Monthly budget: **INR 20,000**. All amounts are INR and belong to one month.
 
 ## Quality and tests
 
-`npm test` runs **21 offline tests**. They check every reference value, the over-budget case, unknown categories, that the starting data never changes, the permission check, and the HTTP responses.
+`npm test` runs **22 offline tests**. They check every reference value, the over-budget case, unknown categories, that the starting data never changes, the permission check, and the HTTP responses.
 
 | Acceptance test | Expected | Checked by |
 | --- | --- | --- |

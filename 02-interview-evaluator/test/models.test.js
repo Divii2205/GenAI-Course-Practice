@@ -45,6 +45,13 @@ test("a model with no daily quota left is skipped on later calls", async () => {
   assert.deepEqual(pool.exhaustedModels(), ["a"]);
 });
 
+test("a model name that does not exist is skipped for good", async () => {
+  const { pool, fakes } = poolWith({ old: Object.assign(new Error("models/old is not found for API version v1beta"), { status: 404 }), b: "ok" });
+  assert.equal(await pool.invoke([]), "reply from b");
+  await pool.invoke([]);
+  assert.equal(fakes.old.calls, 1);
+});
+
 test("a model that does not reply in time counts as busy", async () => {
   const slow = { invoke: () => new Promise(() => {}) };
   const fast = { invoke: async () => "fast reply" };

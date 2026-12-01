@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/assignments-6%20of%206%20complete-brightgreen" alt="6 of 6 complete" />
-  <img src="https://img.shields.io/badge/tests-105%20passing-brightgreen" alt="105 tests passing" />
+  <img src="https://img.shields.io/badge/tests-111%20passing-brightgreen" alt="111 tests passing" />
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node 20+" />
   <img src="https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20LangChain%20%7C%20Tavily-4285F4" alt="Gemini, LangChain, Tavily" />
@@ -21,12 +21,12 @@
 
 | # | Project | Endpoint | Main idea | Level | Tests | Bonus |
 | --- | --- | --- | --- | --- | ---: | --- |
-| 01 | [Customer Support Assistant](01-customer-support) | `POST /support/reply` | Gemini SDK | Easy | 14 | — |
-| 02 | [Interview Feedback System](02-interview-evaluator) | `POST /interview/evaluate` | LangChain `invoke` | Easy–Medium | 14 | Done |
-| 03 | [Career Research Assistant](03-career-research) | `POST /career/analyze` | Agent + Tavily search | Medium | 17 | Done |
-| 04 | [University Helpdesk](04-university-helpdesk) | `POST /helpdesk/chat` | One custom tool | Medium | 19 | — |
-| 05 | [Smart Expense Assistant](05-expense-assistant) | `POST /expenses/chat` | Several custom tools | Medium–Hard | 21 | Done |
-| 06 | [Shopping Advisor](06-shopping-advisor) | `POST /shopping/chat` | Store tools + web search | Hard | 20 | Done |
+| 01 | [Customer Support Assistant](01-customer-support) | `POST /support/reply` | Gemini SDK | Easy | 15 | — |
+| 02 | [Interview Feedback System](02-interview-evaluator) | `POST /interview/evaluate` | LangChain `invoke` | Easy–Medium | 15 | Done |
+| 03 | [Career Research Assistant](03-career-research) | `POST /career/analyze` | Agent + Tavily search | Medium | 18 | Done |
+| 04 | [University Helpdesk](04-university-helpdesk) | `POST /helpdesk/chat` | One custom tool | Medium | 20 | — |
+| 05 | [Smart Expense Assistant](05-expense-assistant) | `POST /expenses/chat` | Several custom tools | Medium–Hard | 22 | Done |
+| 06 | [Shopping Advisor](06-shopping-advisor) | `POST /shopping/chat` | Store tools + web search | Hard | 21 | Done |
 
 Each folder is a complete project with its own README, settings example, tests and test-request script.
 The original assignment text is kept in each folder as `ASSIGNMENT.md`.
@@ -98,7 +98,7 @@ docs/       banner, test results and a screenshots folder
 
 | Check | Result |
 | --- | --- |
-| Offline tests | **105 passing**, 0 failing (`npm test` in each folder) |
+| Offline tests | **111 passing**, 0 failing (`npm test` in each folder) |
 | Real AI client check | Each project was started with a fake key. The real request reached Google and the API returned a clean **502** |
 | Secrets | No keys in the repository. `.env` is ignored by Git |
 

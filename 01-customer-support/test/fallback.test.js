@@ -45,6 +45,20 @@ test("other errors (like a bad key) are not hidden by the fallback", async () =>
   assert.deepEqual(tried, ["a"]);
 });
 
+test("a model name that does not exist is skipped for good", async () => {
+  const exhausted = new Set();
+  const result = await withModelFallback(
+    ["old-model", "b"],
+    async (model) => {
+      if (model === "old-model") throw Object.assign(new Error("models/old-model is not found for API version v1"), { status: 404 });
+      return model;
+    },
+    exhausted
+  );
+  assert.equal(result, "b");
+  assert.ok(exhausted.has("old-model"));
+});
+
 test("a model that does not reply in time counts as busy", async () => {
   const result = await withModelFallback(
     ["slow", "fast"],

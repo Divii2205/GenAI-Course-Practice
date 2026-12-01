@@ -17,6 +17,12 @@ export function isDailyQuotaError(error) {
   return /per ?day|PerDay/i.test(errorText(error));
 }
 
+/** The model name does not exist (any more) for this key: skip it for good. */
+export function isModelNotFound(error) {
+  const status = Number(error?.status ?? error?.response?.status);
+  return status === 404 || /models\/\S+ is not found|is not supported for generateContent/i.test(errorText(error));
+}
+
 /** The model is busy or rate-limited right now (429, 500, 503): try the next model. */
 export function isBusyOrQuotaError(error) {
   const text = errorText(error);
@@ -78,9 +84,10 @@ export function createModelPool({
         console.log(`[${tag}] reply from ${name}`);
         return result;
       } catch (error) {
-        if (!isBusyOrQuotaError(error)) throw error;
-        if (isDailyQuotaError(error)) exhausted.add(name);
-        console.warn(`[${tag}] ${name} unavailable (${shortReason(error)}), trying the next model`);
+        const notFound = isModelNotFound(error);
+        if (!notFound && !isBusyOrQuotaError(error)) throw error;
+        if (notFound || isDailyQuotaError(error)) exhausted.add(name);
+        console.warn(`[${tag}] ${name} unavailable (${notFound ? "model not found" : shortReason(error)}), trying the next model`);
         lastError = error;
       }
     }

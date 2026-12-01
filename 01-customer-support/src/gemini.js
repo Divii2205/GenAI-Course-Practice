@@ -17,6 +17,12 @@ export function isDailyQuotaError(error) {
   return /per ?day|PerDay/i.test(errorText(error));
 }
 
+/** The model name does not exist (any more) for this key: skip it for good. */
+export function isModelNotFound(error) {
+  const status = Number(error?.status ?? error?.code);
+  return status === 404 || /models\/\S+ is not found|is not supported for generateContent/i.test(errorText(error));
+}
+
 /** The model is busy or rate-limited right now (429, 500, 503): try the next model. */
 export function isTemporaryError(error) {
   const status = Number(error?.status ?? error?.code);
@@ -51,9 +57,16 @@ export async function withModelFallback(models, call, exhausted = new Set(), tim
       console.log(`[support] reply from ${model}`);
       return result;
     } catch (error) {
-      if (!isTemporaryError(error)) throw error;
-      if (isDailyQuotaError(error)) exhausted.add(model);
-      const reason = isDailyQuotaError(error) ? "daily quota used up" : /No reply within/.test(error.message) ? "no reply in time" : "busy";
+      const notFound = isModelNotFound(error);
+      if (!notFound && !isTemporaryError(error)) throw error;
+      if (notFound || isDailyQuotaError(error)) exhausted.add(model);
+      const reason = notFound
+        ? "model not found"
+        : isDailyQuotaError(error)
+          ? "daily quota used up"
+          : /No reply within/.test(error.message)
+            ? "no reply in time"
+            : "busy";
       console.warn(`[support] ${model} unavailable (${reason}), trying the next model`);
       lastError = error;
     }
@@ -66,7 +79,8 @@ export async function withModelFallback(models, call, exhausted = new Set(), tim
  * The client is created once at startup, not per request.
  */
 export function createReplyGenerator({ apiKey, models }) {
-  const ai = new GoogleGenAI({ apiKey });
+  // v1beta also serves preview models, which are useful as backups.
+  const ai = new GoogleGenAI({ apiKey, apiVersion: "v1beta" });
   const exhausted = new Set();
 
   return async function generateReply({ customerName, complaint, tone }) {
