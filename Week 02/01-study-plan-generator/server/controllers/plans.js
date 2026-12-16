@@ -14,15 +14,6 @@ export async function createPlan(req, res) {
   res.status(201).json(await StudyPlan.create({ goalId, title, generatedPlan, tasks, source: "manual" }));
 }
 
-export async function generatePlan(req, res) {
-  const { goalId, title, generatedPlan, tasks = [] } = req.body;
-  if (!await StudyGoal.exists({ _id: goalId })) return res.status(404).json({ error: "Goal not found" });
-  res.status(201).json(await StudyPlan.create({ goalId, title, generatedPlan, tasks, source: "manual" }));
-}
-
-
-
-
 export async function updatePlan(req, res) {
   const { title, generatedPlan, tasks } = req.body;
   const updates = Object.fromEntries(Object.entries({ title, generatedPlan, tasks }).filter(([, v]) => v !== undefined));

@@ -1,19 +1,25 @@
-import "dotenv/config";
-import { ChatGoogle } from "@langchain/google";
+import "../config/env.js";
+import { readValue, geminiModels } from "../config/env.js";
+import { createModelPool } from "./models.js";
 
+/**
+ * One reusable LangChain Gemini model for the whole app.
+ * GEMINI_MODEL is tried first, then GEMINI_FALLBACK_MODELS when a model is busy
+ * or out of its free daily quota (see models.js). Created on first use, so
+ * tests can import the app without an API key.
+ */
+let pool;
 
-if (!process.env.GEMINI_API_KEY) {
-  throw new Error("Missing GOOGLE_API_KEY in .env");
+function getPool() {
+  if (!pool) {
+    const apiKey = readValue(process.env.GEMINI_API_KEY);
+    const models = geminiModels();
+    if (!apiKey || models.length === 0) throw new Error("Set GEMINI_API_KEY and GEMINI_MODEL in .env");
+    pool = createModelPool({ apiKey, models, temperature: 0.2, tag: "llm" });
+  }
+  return pool;
 }
 
-export const model = "gemini-3.5-flash-lite";
-
-export const llm = new ChatGoogle({
-  model,
-  apiKey: process.env.GEMINI_API_KEY,
-  temperature: 0.2, // What is this?
-  maxOutputTokens : 5000
-  
-});
-
-console.log("LangChain Gemini model initialized");
+export const llm = {
+  invoke: (messages, options) => getPool().invoke(messages, options),
+};

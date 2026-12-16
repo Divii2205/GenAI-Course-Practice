@@ -1,34 +1,26 @@
-import "dotenv/config";
-import express from "express";
-import cors from "cors";
+import "./config/env.js";
+import { readValue, geminiModels } from "./config/env.js";
 import { connectDB } from "./config/db.js";
-import goals from "./routes/goals.js";
-import plans from "./routes/plans.js";
-import ai from "./routes/ai.js";
-const app = express();
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
-app.use(express.json({ limit: "100kb" }));
-app.get("/", (req, res) => res.json({ message: "StudyPilot API is running" }));
-app.use("/api/goals", goals);
-app.use("/api/plans", plans);
-app.use("/api/ai", ai);
-app.use((req, res) => res.status(404).json({ error: "Route not found" }));
-app.use((err, req, res, next) => {
-  if (
-    err.name === "ValidationError" ||
-    err.name === "CastError" ||
-    err.status === 400
-  )
-    return res.status(400).json({ error: err.message });
-  console.error(err.name);
-  res.status(500).json({ error: "Server error" });
-});
+import { createApp } from "./app.js";
+
+const missing = [];
+if (!readValue(process.env.GEMINI_API_KEY)) missing.push("GEMINI_API_KEY");
+if (geminiModels().length === 0) missing.push("GEMINI_MODEL");
+if (!readValue(process.env.MONGO_URI)) missing.push("MONGO_URI");
+if (missing.length) {
+  console.error(`Missing setting(s): ${missing.join(", ")}. Add them to the shared .env in the repo's top folder.`);
+  process.exit(1);
+}
+
 try {
   await connectDB();
-  app.listen(process.env.PORT || 5000, () =>
-    console.log("API listening on", process.env.PORT || 5000),
-  );
+  const port = process.env.PORT || 8101;
+  createApp().listen(port, () => {
+    console.log("API listening on", port);
+    console.log("Models:", geminiModels().join(" → "));
+  });
 } catch (err) {
-  console.error("Database startup failed:", err.name);
+  // Never print the connection string: it contains the database password.
+  console.error("Database startup failed:", err.name, err.message.replace(/mongodb(\+srv)?:\/\/\S+/g, "<MONGO_URI>"));
   process.exit(1);
 }

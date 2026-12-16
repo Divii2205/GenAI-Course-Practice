@@ -51,7 +51,7 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <footer>Class 3 · MERN foundation</footer>
+        <footer>Week 2 · AI plan preview</footer>
       </aside>
       <main>
         {error && (
@@ -73,7 +73,7 @@ export default function App() {
           <Dashboard goals={goals} plans={plans} navigate={setPage} />
         )}
         {page === "Goals" && <Goals goals={goals} run={run} />}
-        {page === "Plans" && <Plans goals={goals} plans={plans} run={run} />}
+        {page === "Plans" && <Plans goals={goals} plans={plans} run={run} reload={load} />}
         {page === "Assistant" && <Chat />}
       </main>
     </div>
