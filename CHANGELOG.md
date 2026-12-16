@@ -2,6 +2,25 @@
 
 All notable changes to this repository are listed here.
 
+## [2.0.0] — 2026-12-16
+
+### Added
+
+| Week | Project | What was added |
+| --- | --- | --- |
+| 2 | 01 StudyPilot plan preview | Preview / confirm endpoints, date and budget rules in JavaScript, 409 for stale previews, duplicate protection (bonus) |
+| 2 | 02 Interview prep workspace | Profiles, AI questions and reviews saved in MongoDB, conceptual or coding rubric (bonus) |
+| 2 | 03 Project review dashboard | Rubric-based AI drafts, explicit approval, one approved review per submission, comparison drafts (bonus) |
+| 3 | 01 Memory tutor | Stateless → array → Map stages, clear endpoint, trace script, memory unit tests (bonus) |
+| 3 | 02 Multi-chat UI | React chats with UUIDs, safe reply routing, delete chat (bonus) |
+| 3 | 03 Persistent memory | MongoDB Conversation/Message history, history GET routes, chats reopen after refresh (bonus) |
+| All | | READMEs, week guides, submission checklists, banners and test-result images. 103 new offline tests |
+
+### Changed
+
+- Week 1 moved into `Week 01/`. Shared files (`.env.example`, `.gitignore`, `LICENSE`, this changelog) stay at the top.
+- The shared `.env` now also holds `MONGO_URI`.
+
 ## [1.2.0] — 2026-12-02
 
 ### Added
