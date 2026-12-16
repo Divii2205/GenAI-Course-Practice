@@ -1,0 +1,21 @@
+{
+  "name": "memory-tutor-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js",
+    "start:stateless": "node index.js --mode=stateless",
+    "start:array": "node index.js --mode=array",
+    "test": "node --test",
+    "requests": "node scripts/send-test-requests.js",
+    "trace": "node scripts/trace-stages.js"
+  },
+  "dependencies": {
+    "@langchain/google": "^0.2.18",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "langchain": "^1.6.9"
+  }
+}
