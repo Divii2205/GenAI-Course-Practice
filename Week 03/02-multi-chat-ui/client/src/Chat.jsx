@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { api } from "./services/api.js";
 import {
   initialState, addChat, selectChat, addUserMessage, addReply, markFailed, deleteChat, activeChat,
@@ -13,6 +13,12 @@ export default function Chat() {
 
   const chat = activeChat(state);
   const busy = !!pendingId;
+  const listRef = useRef(null);
+
+  // Keep the newest message in view.
+  useEffect(() => {
+    if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
+  }, [chat?.id, chat?.messages.length, chat?.error, pendingId]);
 
   function newChat() {
     if (busy) return;
@@ -83,7 +89,7 @@ export default function Chat() {
           Conversation ID: <code>{chat.id}</code>
         </p>
         <section className="panel chat">
-          <div className="messages">
+          <div className="messages" ref={listRef}>
             {chat.messages.length ? (
               chat.messages.map((m) => (
                 <div key={m.key} className={`bubble ${m.role} ${m.status}`}>
