@@ -53,6 +53,8 @@ See the gallery in [docs/screenshots](docs/screenshots/README.md).
 
 | What | Image |
 | --- | --- |
+| Array stage: chat B wrongly sees chat A's message | ![Array stage trace](docs/screenshots/trace-02-stage-array.png) |
+| Map stage: chats stay separate | ![Map stage trace](docs/screenshots/trace-03-stage-map.png) |
 | Offline test run | ![Test results](docs/test-results.svg) |
 
 ## Getting started

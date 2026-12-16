@@ -42,6 +42,8 @@ See the gallery in [docs/screenshots](docs/screenshots/README.md).
 
 | What | Image |
 | --- | --- |
+| Back in chat A: transcript restored | ![Switch back to A](docs/screenshots/ui-05-switch-back-to-a.png) |
+| Ids sent with each request | ![Request ids](docs/screenshots/ui-10-request-ids.png) |
 | Offline test run | ![Test results](docs/test-results.svg) |
 
 ## Getting started
