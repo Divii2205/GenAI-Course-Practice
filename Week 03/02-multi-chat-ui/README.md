@@ -70,6 +70,20 @@ See the gallery in [docs/screenshots](docs/screenshots/README.md).
 | client | `npm run dev` | React app |
 | client | `npm test` | 7 tests for the chat state functions |
 
+## API
+
+The React app calls the Map-based server in `server/` (a copy of Week 3 · 01).
+
+| Method and path | Body | Success |
+| --- | --- | --- |
+| `POST /api/tutor/chat` | `{ "conversationId": "<UUID>", "prompt": "…" }` | `200 { "conversationId": "<same UUID>", "response": "…" }` |
+| `DELETE /api/tutor/conversations/:id` | — | `204` (used by the Delete chat button) |
+
+| Code | When | What the UI does |
+| --- | --- | --- |
+| `400` | Invalid id or empty prompt | Shows the error; the question is marked "not sent" |
+| `502` | The AI failed or returned nothing | Shows the error; no assistant reply is added |
+
 ## Three kinds of "memory"
 
 | Where | What it holds | Lost when |
