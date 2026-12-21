@@ -9,8 +9,8 @@ Every item from the course rules ([ASSIGNMENTS-OVERVIEW.md](../ASSIGNMENTS-OVERV
 | Separate folder per assignment | Done | `01-…`, `02-…`, `03-…` |
 | Source code, package manifests, `.gitignore`, `.env.example`, setup README with API contracts | Done | Every project folder (`server/package.json`, `client/package.json`, README "API" section) |
 | At least five tested scenarios per assignment, including negative cases | Done | `npm run requests` (9–11 scenarios each) + offline tests |
-| Screenshots or sanitized request/response evidence | See `docs/screenshots` | Each project's `docs/screenshots` folder |
-| Evidence of model invocation and MongoDB persistence | See `docs/screenshots` | Server logs show which model replied; `npm run db` shows saved documents |
+| Screenshots or sanitized request/response evidence | Done | Each project's `docs/screenshots` folder |
+| Evidence of model invocation and MongoDB persistence | Done | Server logs show which model replied; `npm run db` shows saved documents |
 | No real secrets or private data | Done | `.env` ignored by Git; synthetic seed data only |
 | What the model does vs what JavaScript/database logic enforces | Done | Each README ("Architecture") and [Week 2 README](../README.md) |
 

@@ -45,6 +45,8 @@ See the gallery in [docs/screenshots](docs/screenshots/README.md).
 
 | What | Image |
 | --- | --- |
+| Preview in the browser: nothing saved yet | ![Preview in the browser: nothing saved yet](docs/screenshots/ui-02-preview-not-saved.png) |
+| Database: 1 confirmed AI plan | ![Database: 1 confirmed AI plan](docs/screenshots/api-13-database-w2-study-pilot-5-studygoal-1-studyplan.png) |
 | Offline test run | ![Test results](docs/test-results.svg) |
 
 ## Getting started

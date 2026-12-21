@@ -43,6 +43,8 @@ See the gallery in [docs/screenshots](docs/screenshots/README.md).
 
 | What | Image |
 | --- | --- |
+| After a server restart, history comes from MongoDB | ![After a server restart, history comes from MongoDB](docs/screenshots/api-09-after-a-server-restart-same-id-history-comes-from-mongodb.png) |
+| Saved chat reopened after a browser refresh | ![Saved chat reopened after a browser refresh](docs/screenshots/ui-09-reopen-saved-chat.png) |
 | Offline test run | ![Test results](docs/test-results.svg) |
 
 ## Getting started

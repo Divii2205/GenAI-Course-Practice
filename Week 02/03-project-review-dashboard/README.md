@@ -43,6 +43,8 @@ See the gallery in [docs/screenshots](docs/screenshots/README.md).
 
 | What | Image |
 | --- | --- |
+| Draft vs instructor-approved feedback | ![Draft vs instructor-approved feedback](docs/screenshots/ui-03-approved.png) |
+| Database: rubric, submissions and reviews | ![Database: rubric, submissions and reviews](docs/screenshots/api-11-database-w2-project-review-1-rubric-3-submission-3-review.png) |
 | Offline test run | ![Test results](docs/test-results.svg) |
 
 ## Getting started

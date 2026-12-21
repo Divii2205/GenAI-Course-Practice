@@ -11,7 +11,7 @@ Every item from the course rules ([ASSIGNMENTS-OVERVIEW.md](../ASSIGNMENTS-OVERV
 | Stateless vs memory-enabled behaviour | Done | `01` stages + `npm run trace` |
 | At least two conversation ids, New Chat, restart persistence | Done | `npm run requests` (01, 03), React app (02, 03), restart check (03) |
 | Five or more test cases per assignment, incl. invalid input and failed responses | Done | Offline tests (10–15 server tests each) + `npm run requests` |
-| Sanitized Postman/browser evidence | See `docs/screenshots` | Each project's `docs/screenshots` folder |
+| Sanitized Postman/browser evidence | Done | Each project's `docs/screenshots` folder |
 | 03: synthetic database records + how history becomes model messages | Done | `npm run db`; README section "How history becomes model input" |
 | Remaining limits: RAM lifetime, authorization, concurrent turns, growing context | Done | [Week 3 README](../README.md) and each project README ("Known limits") |
 

@@ -43,6 +43,8 @@ See the gallery in [docs/screenshots](docs/screenshots/README.md).
 
 | What | Image |
 | --- | --- |
+| Feedback on an answer | ![Feedback on an answer](docs/screenshots/ui-03-feedback.png) |
+| Database: profiles, question sets and reviews | ![Database: profiles, question sets and reviews](docs/screenshots/api-14-database-w2-interview-prep-4-interviewprofile-3-practiceset-.png) |
 | Offline test run | ![Test results](docs/test-results.svg) |
 
 ## Getting started
